@@ -39,9 +39,9 @@ const (
 type VehicleStatus uint8
 
 const (
-	StatusIdle VehicleStatus = iota
-	StatusEnRoute            // driving to pickup
-	StatusOnTrip             // passenger on board
+	StatusIdle    VehicleStatus = iota
+	StatusEnRoute               // driving to pickup
+	StatusOnTrip                // passenger on board
 	StatusCharging
 	StatusFault
 	StatusOffline // only ever synthesised by the platform, never sent by a vehicle
