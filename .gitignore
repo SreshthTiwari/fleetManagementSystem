@@ -1,0 +1,10 @@
+.data/
+bin/
+node_modules/
+web/dist/
+*.test
+*.out
+coverage.*
+bench/raw/
+.env
+.DS_Store
