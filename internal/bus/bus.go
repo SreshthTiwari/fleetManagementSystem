@@ -119,3 +119,30 @@ func Header(r *kgo.Record, key string) string {
 	}
 	return ""
 }
+
+// ResetTopics deletes and recreates the given topics. It is used by benchmark
+// and e2e scripts to start from an empty log; never call it in production.
+func ResetTopics(ctx context.Context, brokers []string, specs []TopicSpec) error {
+	cl, err := kgo.NewClient(kgo.SeedBrokers(brokers...))
+	if err != nil {
+		return err
+	}
+	adm := kadm.NewClient(cl)
+	names := make([]string, len(specs))
+	for i, s := range specs {
+		names[i] = s.Name
+	}
+	if _, err := adm.DeleteTopics(ctx, names...); err != nil {
+		cl.Close()
+		return err
+	}
+	cl.Close()
+	// Deletion is asynchronous on the broker; retry creation until it sticks.
+	for i := 0; i < 40; i++ {
+		if err := EnsureTopics(ctx, brokers, specs); err == nil {
+			return nil
+		}
+		time.Sleep(500 * time.Millisecond)
+	}
+	return EnsureTopics(ctx, brokers, specs)
+}

@@ -33,6 +33,7 @@ type Config struct {
 	Workers     int
 	BBox        geo.BBox
 	Chaos       Chaos
+	SeqBase     uint64 // initial sequence number; defaults to the current unix time in ms
 }
 
 // DefaultConfig returns a moderate workload.
@@ -80,6 +81,9 @@ func NewFleet(cfg Config) *Fleet {
 	if cfg.TimeScale <= 0 {
 		cfg.TimeScale = 1
 	}
+	if cfg.SeqBase == 0 {
+		cfg.SeqBase = uint64(time.Now().UnixMilli())
+	}
 	f := &Fleet{cfg: cfg, index: make(map[string]int, cfg.Vehicles)}
 	for w := 0; w < cfg.Workers; w++ {
 		f.workers = append(f.workers, &worker{
@@ -87,7 +91,7 @@ func NewFleet(cfg Config) *Fleet {
 		})
 	}
 	for i := 0; i < cfg.Vehicles; i++ {
-		v := NewVehicle(i, cfg.Seed, cfg.BBox)
+		v := NewVehicle(i, cfg.Seed, cfg.BBox, cfg.SeqBase)
 		w := i % cfg.Workers
 		f.workers[w].vehicles = append(f.workers[w].vehicles, v)
 		f.index[v.ID] = w

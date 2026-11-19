@@ -12,10 +12,10 @@ import (
 
 var t0 = time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 
-func newV() *Vehicle { return NewVehicle(1, 42, geo.SanFrancisco) }
+func newV() *Vehicle { return NewVehicle(1, 42, geo.SanFrancisco, 0) }
 
 func TestDeterministicInitialState(t *testing.T) {
-	a, b := NewVehicle(5, 7, geo.SanFrancisco), NewVehicle(5, 7, geo.SanFrancisco)
+	a, b := NewVehicle(5, 7, geo.SanFrancisco, 0), NewVehicle(5, 7, geo.SanFrancisco, 0)
 	la, lo, ba, _ := a.Snapshot()
 	lb, lob, bb, _ := b.Snapshot()
 	if la != lb || lo != lob || ba != bb {

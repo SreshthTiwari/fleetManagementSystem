@@ -227,3 +227,20 @@ func (s *Store) Counts() map[string]int {
 	})
 	return c
 }
+
+// Grace resets every online vehicle's LastSeen to now. Called when the
+// consumer itself was stalled, so a processing pause is not mistaken for
+// fleet-wide communication failure.
+func (s *Store) Grace() {
+	now := s.now()
+	for i := range s.shards {
+		sh := &s.shards[i]
+		sh.mu.Lock()
+		for _, e := range sh.m {
+			if e.State.Online {
+				e.State.LastSeen = now
+			}
+		}
+		sh.mu.Unlock()
+	}
+}

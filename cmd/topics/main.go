@@ -13,10 +13,16 @@ import (
 
 func main() {
 	parts := flag.Int("telemetry-partitions", config.Int("TELEMETRY_PARTITIONS", 12), "partitions for the telemetry topic")
+	reset := flag.Bool("reset", false, "delete and recreate topics (benchmarks/tests only)")
 	flag.Parse()
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 	brokers := config.List("KAFKA_BROKERS", config.DefaultBrokers)
+	if *reset {
+		if err := bus.ResetTopics(ctx, brokers, bus.DefaultTopics(int32(*parts))); err != nil {
+			log.Fatalf("reset: %v", err)
+		}
+	}
 	for i := 0; ; i++ {
 		err := bus.EnsureTopics(ctx, brokers, bus.DefaultTopics(int32(*parts)))
 		if err == nil {

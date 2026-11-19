@@ -120,6 +120,7 @@ type Incident struct {
 	DetectedAt time.Time      `json:"detected_at"`
 	Summary    string         `json:"summary"`
 	Evidence   map[string]any `json:"evidence,omitempty"`
+	Resolved   bool           `json:"resolved,omitempty"` // condition cleared; closes the open incident of this kind
 }
 
 // Command is sent from the control plane to a vehicle (via the simulator).

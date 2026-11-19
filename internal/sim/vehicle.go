@@ -59,7 +59,11 @@ type Vehicle struct {
 }
 
 // NewVehicle creates a vehicle at a random position.
-func NewVehicle(idx int, seed int64, bbox geo.BBox) *Vehicle {
+// seqBase offsets the per-vehicle sequence so a restarted simulator keeps
+// producing strictly increasing sequence numbers (as a real vehicle with
+// persistent storage would); otherwise the platform would rightly treat the
+// restarted stream as replays.
+func NewVehicle(idx int, seed int64, bbox geo.BBox, seqBase uint64) *Vehicle {
 	r := rand.New(rand.NewSource(seed + int64(idx)*7919))
 	v := &Vehicle{
 		ID:         fmt.Sprintf("veh-%06d", idx),
@@ -68,6 +72,7 @@ func NewVehicle(idx int, seed int64, bbox geo.BBox) *Vehicle {
 		motorTemp:  40,
 		faultUntil: map[FaultKind]time.Time{},
 		bbox:       bbox,
+		seq:        seqBase,
 	}
 	v.lat, v.lon = v.randomPoint()
 	return v
