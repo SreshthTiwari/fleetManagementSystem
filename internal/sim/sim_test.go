@@ -204,3 +204,32 @@ func TestFleetCommandRoutingAndUnknownVehicle(t *testing.T) {
 		t.Fatal("parse stuck")
 	}
 }
+
+func TestCancelOnlyBeforePickup(t *testing.T) {
+	v := newV()
+	v.SetPosition(37.75, -122.45)
+	lat2, lon2 := geo.Offset(37.75, -122.45, 3000, 0)
+	v.Apply(events.Command{Kind: "assign_trip", TripID: "t1", PickupLat: lat2, PickupLon: lon2, DropLat: lat2, DropLon: lon2})
+	v.Apply(events.Command{Kind: "cancel_trip", TripID: "other"})
+	if _, _, _, st := v.Snapshot(); st != events.StatusEnRoute {
+		t.Fatal("wrong trip id must not cancel")
+	}
+	v.Apply(events.Command{Kind: "cancel_trip", TripID: "t1"})
+	if _, _, _, st := v.Snapshot(); st != events.StatusIdle {
+		t.Fatalf("got %v", st)
+	}
+	// Once the passenger is on board, cancel is ignored.
+	v.Apply(events.Command{Kind: "assign_trip", TripID: "t2", PickupLat: 37.75, PickupLon: -122.45, DropLat: lat2, DropLon: lon2})
+	now := t0
+	for i := 0; i < 5; i++ {
+		now = now.Add(5 * time.Second)
+		v.Step(now, 5)
+	}
+	if _, _, _, st := v.Snapshot(); st != events.StatusOnTrip {
+		t.Fatalf("expected on_trip, got %v", st)
+	}
+	v.Apply(events.Command{Kind: "cancel_trip", TripID: "t2"})
+	if _, _, _, st := v.Snapshot(); st != events.StatusOnTrip {
+		t.Fatal("cancel must not abandon a passenger")
+	}
+}

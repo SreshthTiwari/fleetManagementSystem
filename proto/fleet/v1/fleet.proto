@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package fleet.v1;
+
+option go_package = "github.com/SreshthTiwari/fleetManagementSystem/internal/gen/fleetv1;fleetv1";
+
+// FleetService is the gRPC control-plane API. It mirrors the REST API for
+// service-to-service callers and adds server-streaming of incidents.
+service FleetService {
+  rpc RequestRide(RequestRideRequest) returns (RequestRideResponse);
+  rpc GetVehicle(GetVehicleRequest) returns (Vehicle);
+  rpc ListVehicles(ListVehiclesRequest) returns (ListVehiclesResponse);
+  rpc GetFleetSummary(GetFleetSummaryRequest) returns (FleetSummary);
+  // StreamIncidents pushes incidents as the processor detects them.
+  rpc StreamIncidents(StreamIncidentsRequest) returns (stream Incident);
+}
+
+message RequestRideRequest {
+  double pickup_lat = 1;
+  double pickup_lon = 2;
+  double drop_lat = 3;
+  double drop_lon = 4;
+  // Retrying with the same key returns the original result instead of
+  // dispatching a second vehicle.
+  string idempotency_key = 5;
+}
+
+message RequestRideResponse {
+  string trip_id = 1;
+  string vehicle_id = 2;
+  double eta_pickup_seconds = 3;
+  double pickup_distance_m = 4;
+  string status = 5;
+}
+
+message GetVehicleRequest { string id = 1; }
+
+message Vehicle {
+  string id = 1;
+  double lat = 2;
+  double lon = 3;
+  float speed_kph = 4;
+  float heading_deg = 5;
+  float battery_pct = 6;
+  float motor_temp_c = 7;
+  string status = 8;
+  string trip_id = 9;
+  bool online = 10;
+  int64 last_seen_unix_ms = 11;
+}
+
+message ListVehiclesRequest {
+  string status = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+}
+
+message ListVehiclesResponse {
+  repeated Vehicle vehicles = 1;
+  int32 total = 2;
+}
+
+message GetFleetSummaryRequest {}
+
+message FleetSummary {
+  int32 total = 1;
+  map<string, int32> by_status = 2;
+  int32 open_incidents = 3;
+  double avg_battery_pct = 4;
+}
+
+message StreamIncidentsRequest { int32 min_severity = 1; }
+
+message Incident {
+  string id = 1;
+  string vehicle_id = 2;
+  string kind = 3;
+  int32 severity = 4;
+  int64 detected_at_unix_ms = 5;
+  string summary = 6;
+  bool resolved = 7;
+}

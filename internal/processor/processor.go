@@ -75,7 +75,9 @@ type Processor struct {
 	prod  *bus.Producer
 	cl    *kgo.Client
 
-	Latency   *obs.Latency
+	Latency   *obs.Latency // cumulative, for benchmarks
+	window    *obs.Latency // reset every heartbeat, for the dashboard
+	lag       atomic.Int64
 	lastBatch atomic.Int64 // unix nano of last completed poll loop iteration
 	stats     Stats
 }
@@ -93,7 +95,7 @@ type Stats struct {
 
 func New(cfg Config, rm *readmodel.Redis, pg *pgxpool.Pool, prod *bus.Producer) *Processor {
 	return &Processor{cfg: cfg, Store: fleet.NewStore(cfg.Anomaly), rm: rm, pg: pg, prod: prod,
-		Latency: obs.NewLatency()}
+		Latency: obs.NewLatency(), window: obs.NewLatency()}
 }
 
 func (p *Processor) Stats() *Stats { return &p.stats }
@@ -137,6 +139,7 @@ func (p *Processor) Run(ctx context.Context) error {
 	wg.Add(1)
 	go func() { defer wg.Done(); p.sweepSilent(sweepCtx) }()
 	go p.gaugeLoop(sweepCtx)
+	go p.heartbeat(sweepCtx)
 	defer func() { stopSweep(); wg.Wait() }()
 
 	p.lastBatch.Store(time.Now().UnixNano())
@@ -210,6 +213,7 @@ func (p *Processor) recordLag(f kgo.Fetches) {
 		}
 	})
 	mLag.Set(float64(lag))
+	p.lag.Store(lag)
 }
 
 // ---- batched (optimised) path ---------------------------------------------
@@ -320,6 +324,7 @@ func (p *Processor) processBatch(ctx context.Context, recs []*kgo.Record) error 
 		mE2E.Observe(lat[i].Seconds())
 	}
 	p.Latency.RecordMany(lat)
+	p.window.RecordMany(lat)
 	return nil
 }
 
@@ -518,7 +523,9 @@ func (p *Processor) processNaive(ctx context.Context, recs []*kgo.Record) error 
 		p.stats.Duplicates.Add(o.dups)
 		p.stats.Processed.Add(o.ok)
 		if len(o.prodTS) > 0 {
-			p.Latency.RecordMany([]time.Duration{time.Since(r.Timestamp)})
+			d := []time.Duration{time.Since(r.Timestamp)}
+			p.Latency.RecordMany(d)
+			p.window.RecordMany(d)
 		}
 	}
 	return nil
@@ -633,5 +640,41 @@ func (s *Stats) Snapshot() map[string]uint64 {
 		"processed": s.Processed.Load(), "duplicates": s.Duplicates.Load(), "dlq": s.DLQ.Load(),
 		"gaps": s.Gaps.Load(), "incidents": s.Incidents.Load(), "retries": s.Retries.Load(),
 		"batches": s.Batches.Load(),
+	}
+}
+
+// Heartbeat is the per-instance health record written to Redis (TTL 5s) for
+// the dashboard.
+type Heartbeat struct {
+	Instance   string      `json:"instance"`
+	EventsPerS float64     `json:"events_per_s"`
+	Lag        int64       `json:"lag"`
+	Vehicles   int         `json:"vehicles"`
+	Latency    obs.Summary `json:"latency"`
+	Mode       string      `json:"mode"`
+	DLQ        uint64      `json:"dlq"`
+	At         time.Time   `json:"at"`
+}
+
+func (p *Processor) heartbeat(ctx context.Context) {
+	t := time.NewTicker(time.Second)
+	defer t.Stop()
+	last, lastAt := p.stats.Processed.Load(), time.Now()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case now := <-t.C:
+			cur := p.stats.Processed.Load()
+			hb := Heartbeat{Instance: p.cfg.InstanceID, Lag: p.lag.Load(), Vehicles: p.Store.Len(),
+				EventsPerS: float64(cur-last) / now.Sub(lastAt).Seconds(), Latency: p.window.Snapshot(),
+				Mode: string(p.cfg.Mode), DLQ: p.stats.DLQ.Load(), At: now.UTC()}
+			p.window.Reset()
+			last, lastAt = cur, now
+			b, _ := json.Marshal(hb)
+			cctx, cancel := context.WithTimeout(ctx, time.Second)
+			_ = p.rm.C.Set(cctx, "sys:processor:"+p.cfg.InstanceID, b, 5*time.Second).Err()
+			cancel()
+		}
 	}
 }

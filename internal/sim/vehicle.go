@@ -113,6 +113,11 @@ func (v *Vehicle) Apply(c events.Command) {
 			v.status = events.StatusEnRoute
 			v.tripDistM = 0
 		}
+	case "cancel_trip":
+		// A passenger is never abandoned mid-trip: only pre-pickup cancels apply.
+		if v.status == events.StatusEnRoute && v.tripID == c.TripID {
+			v.status, v.tripID, v.speedKph = events.StatusIdle, "", 0
+		}
 	case "force_charge", "return_to_depot":
 		if v.status == events.StatusIdle {
 			v.status = events.StatusCharging

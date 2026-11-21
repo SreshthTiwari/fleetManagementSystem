@@ -1,0 +1,207 @@
+openapi: 3.0.3
+info:
+  title: FleetMind Control-Plane API
+  version: 1.0.0
+  description: |
+    REST API for fleet monitoring, ride dispatch and human-approved actions.
+    All endpoints except /healthz and /openapi.yaml require a bearer token.
+    Roles: `operator` (everything), `agent` (read + propose actions, never approve), `viewer` (read-only).
+servers:
+  - url: http://localhost:8080
+security:
+  - bearer: []
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  schemas:
+    Error:
+      type: object
+      properties: { error: { type: string } }
+    Vehicle:
+      type: object
+      properties:
+        id: { type: string, example: veh-000042 }
+        lat: { type: number }
+        lon: { type: number }
+        speed_kph: { type: number }
+        heading_deg: { type: number }
+        battery_pct: { type: number }
+        motor_temp_c: { type: number }
+        status: { type: string, enum: [idle, en_route, on_trip, charging, fault] }
+        trip_id: { type: string }
+        online: { type: boolean }
+        last_seq: { type: integer }
+        last_seen: { type: string, format: date-time }
+        missed: { type: integer, description: Samples lost in transit (sequence gaps) }
+    Trip:
+      type: object
+      properties:
+        id: { type: string }
+        vehicle_id: { type: string, nullable: true }
+        status: { type: string, enum: [assigned, picked_up, completed, cancelled, failed] }
+        pickup_lat: { type: number }
+        pickup_lon: { type: number }
+        drop_lat: { type: number }
+        drop_lon: { type: number }
+        eta_pickup_s: { type: number, nullable: true }
+        requested_at: { type: string, format: date-time }
+        completed_at: { type: string, format: date-time, nullable: true }
+    Incident:
+      type: object
+      properties:
+        id: { type: string }
+        vehicle_id: { type: string }
+        kind: { type: string, enum: [unexpected_stop, battery_degradation, battery_critical, motor_overheat, speed_anomaly, gps_anomaly, diagnostic_critical, comm_failure] }
+        severity: { type: integer, minimum: 1, maximum: 3 }
+        status: { type: string, enum: [open, resolved, acknowledged] }
+        detected_at: { type: string, format: date-time }
+        summary: { type: string }
+        evidence: { type: object }
+    Action:
+      type: object
+      properties:
+        id: { type: string }
+        vehicle_id: { type: string }
+        action: { type: string, enum: [force_charge, return_to_depot, resume, cancel_trip] }
+        reason: { type: string }
+        status: { type: string, enum: [pending, approved, rejected, executed, failed, expired] }
+        requested_by: { type: string }
+        decided_by: { type: string, nullable: true }
+paths:
+  /healthz:
+    get: { security: [], summary: Liveness probe, responses: { "200": { description: ok } } }
+  /api/v1/fleet/summary:
+    get: { summary: Fleet totals by status and open incident count, responses: { "200": { description: OK } } }
+  /api/v1/vehicles:
+    get:
+      summary: List vehicles (live state)
+      parameters:
+        - { name: status, in: query, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, default: 100 } }
+        - { name: offset, in: query, schema: { type: integer, default: 0 } }
+      responses: { "200": { description: OK } }
+  /api/v1/vehicles/{id}:
+    get:
+      summary: One vehicle with battery health
+      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      responses: { "200": { description: OK }, "404": { description: Unknown vehicle } }
+  /api/v1/vehicles/{id}/telemetry:
+    get:
+      summary: Downsampled telemetry history (newest first)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, default: 100 } }
+      responses: { "200": { description: OK } }
+  /api/v1/vehicles/{id}/trips:
+    get:
+      summary: Trip history for a vehicle
+      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      responses: { "200": { description: OK } }
+  /api/v1/incidents:
+    get:
+      summary: List incidents
+      parameters:
+        - { name: status, in: query, schema: { type: string } }
+        - { name: kind, in: query, schema: { type: string } }
+        - { name: vehicle_id, in: query, schema: { type: string } }
+        - { name: min_severity, in: query, schema: { type: integer } }
+        - { name: since_minutes, in: query, schema: { type: integer } }
+        - { name: limit, in: query, schema: { type: integer, default: 50 } }
+      responses: { "200": { description: OK } }
+  /api/v1/incidents/{id}:
+    get:
+      summary: One incident
+      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      responses: { "200": { description: OK }, "404": { description: Not found } }
+  /api/v1/incidents/{id}/ack:
+    post:
+      summary: Acknowledge an open incident (operator)
+      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      responses: { "204": { description: Acknowledged }, "409": { description: Not open } }
+  /api/v1/trips:
+    get:
+      summary: List trips
+      parameters: [ { name: status, in: query, schema: { type: string } } ]
+      responses: { "200": { description: OK } }
+    post:
+      summary: Request a ride (operator)
+      description: |
+        Matches and reserves a vehicle. Send `Idempotency-Key` so that retries return the original
+        trip instead of dispatching a second vehicle. 409 means no eligible vehicle was available.
+      parameters:
+        - { name: Idempotency-Key, in: header, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pickup_lat, pickup_lon, drop_lat, drop_lon]
+              properties:
+                pickup_lat: { type: number }
+                pickup_lon: { type: number }
+                drop_lat: { type: number }
+                drop_lon: { type: number }
+      responses:
+        "201": { description: Vehicle assigned, content: { application/json: { schema: { $ref: "#/components/schemas/Trip" } } } }
+        "400": { description: Invalid coordinates }
+        "409": { description: No vehicle available }
+        "503": { description: Dependency unavailable }
+  /api/v1/trips/{id}:
+    get:
+      summary: One trip
+      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      responses: { "200": { description: OK }, "404": { description: Not found } }
+  /api/v1/trips/{id}/cancel:
+    post:
+      summary: Cancel a trip before pickup (operator)
+      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      responses: { "200": { description: Cancelled }, "409": { description: Too late to cancel } }
+  /api/v1/actions:
+    get:
+      summary: List proposed actions
+      parameters: [ { name: status, in: query, schema: { type: string } } ]
+      responses: { "200": { description: OK } }
+    post:
+      summary: Propose a state-changing action (operator or agent)
+      description: The action stays `pending` until an operator approves it. Nothing is sent to the vehicle before that.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [vehicle_id, action, reason]
+              properties:
+                vehicle_id: { type: string }
+                action: { type: string, enum: [force_charge, return_to_depot, resume, cancel_trip] }
+                reason: { type: string, minLength: 10 }
+                params: { type: object }
+      responses: { "201": { description: Proposed }, "409": { description: Not applicable to vehicle's current state } }
+  /api/v1/actions/{id}/approve:
+    post:
+      summary: Approve and execute (operator only)
+      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      responses: { "200": { description: Approved and command published }, "409": { description: Not pending } }
+  /api/v1/actions/{id}/reject:
+    post:
+      summary: Reject (operator only)
+      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      responses: { "200": { description: Rejected } }
+  /api/v1/system:
+    get: { summary: Pipeline health (events/s, lag, latency, dispatch latency), responses: { "200": { description: OK } } }
+  /api/v1/battery/worst:
+    get: { summary: Vehicles with highest measured battery drain, responses: { "200": { description: OK } } }
+  /api/v1/stats/incidents:
+    get: { summary: Incident counts by kind, responses: { "200": { description: OK } } }
+  /api/v1/stats/trips:
+    get: { summary: Trip outcome summary, responses: { "200": { description: OK } } }
+  /ws:
+    get:
+      summary: WebSocket stream (pass ?token=)
+      description: |
+        First message `{"t":"snap","d":[[id,lat,lon,status,battery,speed,heading],...]}` with the whole fleet, then
+        `v` (vehicle deltas, coalesced every 500 ms), `inc` (incident), `trip`, `action`, `sum` (fleet summary, 2 s) and
+        `sys` (pipeline stats, 2 s). Status codes: 0 idle, 1 en_route, 2 on_trip, 3 charging, 4 fault, 5 offline.
+        Clients that cannot keep up are disconnected.
+      responses: { "101": { description: Switching protocols } }
