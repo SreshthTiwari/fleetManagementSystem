@@ -79,3 +79,7 @@ var (
 	opsOnly = []Role{RoleOperator}
 	canAsk  = []Role{RoleOperator, RoleAgent}
 )
+
+// RoleFrom returns the role authenticated by Require, for other services that
+// reuse this middleware.
+func RoleFrom(r *http.Request) Role { return roleOf(r) }
