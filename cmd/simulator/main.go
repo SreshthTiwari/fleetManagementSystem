@@ -71,6 +71,7 @@ func main() {
 	flag.Float64Var(&cfg.Chaos.BatteryPerHour, "chaos-battery", 0.1, "battery faults per vehicle-hour")
 	flag.Float64Var(&cfg.Chaos.GPSGlitchPerHr, "chaos-gps", 0.1, "GPS glitches per vehicle-hour")
 	flag.Float64Var(&cfg.Chaos.OverheatPerHour, "chaos-overheat", 0.05, "motor overheat faults per vehicle-hour")
+	flag.Uint64Var(&cfg.SeqBase, "seq-base", 0, "initial per-vehicle sequence number (0 = unix ms at start); fixed value lets benchmarks account for every event")
 	noCommands := flag.Bool("no-commands", false, "do not consume the commands topic")
 	flag.Parse()
 
