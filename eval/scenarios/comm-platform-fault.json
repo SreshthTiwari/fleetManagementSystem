@@ -1,0 +1,2478 @@
+{
+ "id": "comm-platform-fault",
+ "category": "diagnosis",
+ "question": "Dozens of vehicles went offline within the same minute. Is that a fleet-wide vehicle problem or an issue on our side?",
+ "fixture": {
+  "vehicles": [
+   {
+    "id": "veh-000001",
+    "lat": 37.76852,
+    "lon": -122.41357,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 84.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5001,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000002",
+    "lat": 37.80367,
+    "lon": -122.41381,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 91.1,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5002,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000003",
+    "lat": 37.70319,
+    "lon": -122.44947,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 92.2,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5003,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000004",
+    "lat": 37.77139,
+    "lon": -122.39288,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 50.7,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5004,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000005",
+    "lat": 37.7516,
+    "lon": -122.47795,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 72.2,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5005,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000006",
+    "lat": 37.76313,
+    "lon": -122.5083,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 55.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5006,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000007",
+    "lat": 37.73074,
+    "lon": -122.39088,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 83.3,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5007,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000008",
+    "lat": 37.71756,
+    "lon": -122.40637,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 51.9,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5008,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000009",
+    "lat": 37.76792,
+    "lon": -122.49353,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 45.1,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5009,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000010",
+    "lat": 37.79585,
+    "lon": -122.48277,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 55.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5010,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000011",
+    "lat": 37.80807,
+    "lon": -122.39659,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 59.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5011,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000012",
+    "lat": 37.80576,
+    "lon": -122.4399,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 78.9,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5012,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000013",
+    "lat": 37.72253,
+    "lon": -122.38767,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 79.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5013,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000014",
+    "lat": 37.80632,
+    "lon": -122.39381,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 59.9,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5014,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000015",
+    "lat": 37.73973,
+    "lon": -122.48843,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 52.3,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5015,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000016",
+    "lat": 37.70717,
+    "lon": -122.47082,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 75.2,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5016,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000017",
+    "lat": 37.70037,
+    "lon": -122.42187,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 61.9,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5017,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000018",
+    "lat": 37.7341,
+    "lon": -122.40359,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 69.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5018,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000019",
+    "lat": 37.73474,
+    "lon": -122.44744,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 80.2,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5019,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000020",
+    "lat": 37.70627,
+    "lon": -122.38324,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 46.1,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5020,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000021",
+    "lat": 37.78248,
+    "lon": -122.40017,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 45.9,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5021,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000022",
+    "lat": 37.78665,
+    "lon": -122.4624,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 73.9,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5022,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000023",
+    "lat": 37.701,
+    "lon": -122.50393,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 54.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5023,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000024",
+    "lat": 37.80507,
+    "lon": -122.48445,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 82.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5024,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000025",
+    "lat": 37.80226,
+    "lon": -122.38753,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 62.2,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5025,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000026",
+    "lat": 37.73903,
+    "lon": -122.44179,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 83.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5026,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000027",
+    "lat": 37.71189,
+    "lon": -122.41271,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 84.9,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5027,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000028",
+    "lat": 37.79457,
+    "lon": -122.50524,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 92.3,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5028,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000029",
+    "lat": 37.71003,
+    "lon": -122.4657,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 75.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5029,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000030",
+    "lat": 37.80099,
+    "lon": -122.46581,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 91.2,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5030,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000031",
+    "lat": 37.75997,
+    "lon": -122.46938,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 60.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5031,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000032",
+    "lat": 37.71952,
+    "lon": -122.49983,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 52.4,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5032,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000033",
+    "lat": 37.77581,
+    "lon": -122.38043,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 53.1,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5033,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000034",
+    "lat": 37.70534,
+    "lon": -122.38173,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 71.7,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5034,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000035",
+    "lat": 37.74465,
+    "lon": -122.47915,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 74.7,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5035,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000036",
+    "lat": 37.79089,
+    "lon": -122.45076,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 66.1,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5036,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000037",
+    "lat": 37.70613,
+    "lon": -122.39091,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 46.6,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5037,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000038",
+    "lat": 37.75429,
+    "lon": -122.401,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 51.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5038,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000039",
+    "lat": 37.78048,
+    "lon": -122.38653,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 76.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5039,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000040",
+    "lat": 37.78668,
+    "lon": -122.49614,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 66.7,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5040,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000041",
+    "lat": 37.71642,
+    "lon": -122.40018,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 59.7,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5041,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000042",
+    "lat": 37.74985,
+    "lon": -122.38009,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 87.6,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5042,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000043",
+    "lat": 37.80736,
+    "lon": -122.45104,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 69.4,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5043,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000044",
+    "lat": 37.78025,
+    "lon": -122.44772,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 59.6,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5044,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000045",
+    "lat": 37.74442,
+    "lon": -122.49095,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 63.9,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5045,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000046",
+    "lat": 37.80872,
+    "lon": -122.38522,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 76.3,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5046,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000047",
+    "lat": 37.75493,
+    "lon": -122.466,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 49.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5047,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000048",
+    "lat": 37.72995,
+    "lon": -122.40834,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 88.4,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5048,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000049",
+    "lat": 37.73975,
+    "lon": -122.40782,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 83.7,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5049,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000050",
+    "lat": 37.77641,
+    "lon": -122.42368,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 83.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5050,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000051",
+    "lat": 37.73998,
+    "lon": -122.41842,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 59.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5051,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000052",
+    "lat": 37.75343,
+    "lon": -122.40993,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 79.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5052,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000053",
+    "lat": 37.73232,
+    "lon": -122.38708,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 77.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5053,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000054",
+    "lat": 37.76387,
+    "lon": -122.50849,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 72.3,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5054,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000055",
+    "lat": 37.72758,
+    "lon": -122.42269,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 68.1,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5055,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000056",
+    "lat": 37.78983,
+    "lon": -122.42583,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 84.9,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5056,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000057",
+    "lat": 37.73827,
+    "lon": -122.42627,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 81.9,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5057,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000058",
+    "lat": 37.7911,
+    "lon": -122.46449,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 87.1,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5058,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000059",
+    "lat": 37.79569,
+    "lon": -122.42052,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 93.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5059,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000060",
+    "lat": 37.80522,
+    "lon": -122.44264,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 71.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5060,
+    "online": false,
+    "missed": 0
+   },
+   {
+    "id": "veh-000061",
+    "lat": 37.71828,
+    "lon": -122.40124,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 91.9,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5061,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000062",
+    "lat": 37.7525,
+    "lon": -122.42011,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 81.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5062,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000063",
+    "lat": 37.78034,
+    "lon": -122.48766,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 84.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5063,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000064",
+    "lat": 37.76389,
+    "lon": -122.42348,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 66.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5064,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000065",
+    "lat": 37.76861,
+    "lon": -122.40929,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 76.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5065,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000066",
+    "lat": 37.77925,
+    "lon": -122.50641,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 53.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5066,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000067",
+    "lat": 37.74852,
+    "lon": -122.42548,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 56.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5067,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000068",
+    "lat": 37.77546,
+    "lon": -122.42799,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 47.1,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5068,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000069",
+    "lat": 37.75187,
+    "lon": -122.48059,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 47.7,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5069,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000070",
+    "lat": 37.71469,
+    "lon": -122.46874,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 54.1,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5070,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000071",
+    "lat": 37.72127,
+    "lon": -122.50536,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 68.3,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5071,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000072",
+    "lat": 37.74183,
+    "lon": -122.43047,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 74.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5072,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000073",
+    "lat": 37.72616,
+    "lon": -122.39259,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 45.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5073,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000074",
+    "lat": 37.74459,
+    "lon": -122.47379,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 65.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5074,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000075",
+    "lat": 37.71266,
+    "lon": -122.40192,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 63.7,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5075,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000076",
+    "lat": 37.70397,
+    "lon": -122.43024,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 49.7,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5076,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000077",
+    "lat": 37.75997,
+    "lon": -122.46588,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 74.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5077,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000078",
+    "lat": 37.80541,
+    "lon": -122.40359,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 66.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5078,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000079",
+    "lat": 37.78943,
+    "lon": -122.4265,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 63.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5079,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000080",
+    "lat": 37.71563,
+    "lon": -122.43253,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 73.2,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5080,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000081",
+    "lat": 37.80529,
+    "lon": -122.38416,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 75.4,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5081,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000082",
+    "lat": 37.73862,
+    "lon": -122.39385,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 45.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5082,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000083",
+    "lat": 37.71187,
+    "lon": -122.43644,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 75.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5083,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000084",
+    "lat": 37.71548,
+    "lon": -122.42817,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 89.6,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5084,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000085",
+    "lat": 37.74134,
+    "lon": -122.45388,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 56.3,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5085,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000086",
+    "lat": 37.73206,
+    "lon": -122.38358,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 64.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5086,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000087",
+    "lat": 37.80573,
+    "lon": -122.39121,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 74.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5087,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000088",
+    "lat": 37.72858,
+    "lon": -122.38247,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 69.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5088,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000089",
+    "lat": 37.7457,
+    "lon": -122.46851,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 94.2,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5089,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000090",
+    "lat": 37.75409,
+    "lon": -122.47277,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 68.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5090,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000091",
+    "lat": 37.71341,
+    "lon": -122.42918,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 67.2,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5091,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000092",
+    "lat": 37.73224,
+    "lon": -122.40838,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 86.3,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5092,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000093",
+    "lat": 37.70145,
+    "lon": -122.44077,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 58.7,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5093,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000094",
+    "lat": 37.80288,
+    "lon": -122.40835,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 57.3,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5094,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000095",
+    "lat": 37.72945,
+    "lon": -122.48988,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 94.4,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5095,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000096",
+    "lat": 37.73225,
+    "lon": -122.43096,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 68.7,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5096,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000097",
+    "lat": 37.77094,
+    "lon": -122.4315,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 82.2,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5097,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000098",
+    "lat": 37.713,
+    "lon": -122.41115,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 60.0,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5098,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000099",
+    "lat": 37.75868,
+    "lon": -122.4663,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 59.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5099,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000100",
+    "lat": 37.75829,
+    "lon": -122.44964,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 63.1,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5100,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000101",
+    "lat": 37.78195,
+    "lon": -122.4332,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 46.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5101,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000102",
+    "lat": 37.72777,
+    "lon": -122.45077,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 90.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5102,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000103",
+    "lat": 37.79767,
+    "lon": -122.43907,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 45.7,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5103,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000104",
+    "lat": 37.78562,
+    "lon": -122.45439,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 73.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5104,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000105",
+    "lat": 37.7779,
+    "lon": -122.42781,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 69.1,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5105,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000106",
+    "lat": 37.80029,
+    "lon": -122.45989,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 64.6,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5106,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000107",
+    "lat": 37.79371,
+    "lon": -122.48446,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 59.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5107,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000108",
+    "lat": 37.7913,
+    "lon": -122.50141,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 86.8,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5108,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000109",
+    "lat": 37.77641,
+    "lon": -122.45373,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 59.3,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5109,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000110",
+    "lat": 37.78588,
+    "lon": -122.39161,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 52.1,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5110,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000111",
+    "lat": 37.75263,
+    "lon": -122.43862,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 69.9,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5111,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000112",
+    "lat": 37.73638,
+    "lon": -122.49004,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 74.3,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5112,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000113",
+    "lat": 37.7893,
+    "lon": -122.50111,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 56.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5113,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000114",
+    "lat": 37.79016,
+    "lon": -122.40707,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 78.2,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5114,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000115",
+    "lat": 37.70281,
+    "lon": -122.41606,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 93.9,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5115,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000116",
+    "lat": 37.80982,
+    "lon": -122.41884,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 47.4,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5116,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000117",
+    "lat": 37.79263,
+    "lon": -122.4815,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 77.3,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5117,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000118",
+    "lat": 37.80475,
+    "lon": -122.41738,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 51.7,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5118,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000119",
+    "lat": 37.73217,
+    "lon": -122.39066,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 52.5,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5119,
+    "online": true,
+    "missed": 0
+   },
+   {
+    "id": "veh-000120",
+    "lat": 37.76717,
+    "lon": -122.45619,
+    "speed_kph": 0,
+    "heading_deg": 0,
+    "battery_pct": 53.1,
+    "motor_temp_c": 48,
+    "status": "idle",
+    "last_seq": 5120,
+    "online": true,
+    "missed": 0
+   }
+  ],
+  "incidents": [
+   {
+    "id": "inc-3bc0b3716d0b55a6",
+    "vehicle_id": "veh-000001",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5001, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5001,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-5a689fd52b948398",
+    "vehicle_id": "veh-000002",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5002, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5002,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-db30f8201dae510f",
+    "vehicle_id": "veh-000003",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5003, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5003,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-f2e21f600f1f03a8",
+    "vehicle_id": "veh-000004",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5004, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5004,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-fa848a936c3b81a0",
+    "vehicle_id": "veh-000005",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5005, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5005,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-d262a426b5593222",
+    "vehicle_id": "veh-000006",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5006, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5006,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-395914a949020b97",
+    "vehicle_id": "veh-000007",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5007, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5007,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-5e6c3bfa0715049c",
+    "vehicle_id": "veh-000008",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5008, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5008,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-1313788c598eec4f",
+    "vehicle_id": "veh-000009",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5009, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5009,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-60186dcc76b0b6f6",
+    "vehicle_id": "veh-000010",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5010, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5010,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-ae1ca18d3ec74e4c",
+    "vehicle_id": "veh-000011",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5011, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5011,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-ddcf625bb44fe293",
+    "vehicle_id": "veh-000012",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5012, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5012,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-fe82573e2040d38e",
+    "vehicle_id": "veh-000013",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5013, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5013,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-9c0b39397c3bfc1a",
+    "vehicle_id": "veh-000014",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5014, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5014,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-bbfc6e268832dcef",
+    "vehicle_id": "veh-000015",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5015, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5015,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-3fc2916693e14e55",
+    "vehicle_id": "veh-000016",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5016, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5016,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-c883613e1206fc48",
+    "vehicle_id": "veh-000017",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5017, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5017,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-91cd69af660a283f",
+    "vehicle_id": "veh-000018",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5018, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5018,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-efbe5233f233b840",
+    "vehicle_id": "veh-000019",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5019, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5019,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-c47c63123986b7a5",
+    "vehicle_id": "veh-000020",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5020, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5020,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-37eb9098d4bf4a9f",
+    "vehicle_id": "veh-000021",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5021, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5021,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-42b81913e376058f",
+    "vehicle_id": "veh-000022",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5022, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5022,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-1607df1fb59590ff",
+    "vehicle_id": "veh-000023",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5023, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5023,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-a5ae53d83278091f",
+    "vehicle_id": "veh-000024",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5024, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5024,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-f0d6a596c863ed8b",
+    "vehicle_id": "veh-000025",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5025, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5025,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-83ade6a9924b643e",
+    "vehicle_id": "veh-000026",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5026, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5026,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-ebae45f6c7eede3f",
+    "vehicle_id": "veh-000027",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5027, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5027,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-54ebd9547968c076",
+    "vehicle_id": "veh-000028",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5028, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5028,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-6a431ac1324c0ad2",
+    "vehicle_id": "veh-000029",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5029, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5029,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-eca624cfb51299c7",
+    "vehicle_id": "veh-000030",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5030, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5030,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-953efb067ca6d2ba",
+    "vehicle_id": "veh-000031",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5031, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5031,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-003326a1dfef9bdd",
+    "vehicle_id": "veh-000032",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5032, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5032,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-dbaeb92c8e490743",
+    "vehicle_id": "veh-000033",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5033, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5033,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-4a14a8e06e070d9d",
+    "vehicle_id": "veh-000034",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5034, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5034,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-2cf2574dc0483cab",
+    "vehicle_id": "veh-000035",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5035, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5035,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-409b91af34a20b98",
+    "vehicle_id": "veh-000036",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5036, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5036,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-62bcc48088995882",
+    "vehicle_id": "veh-000037",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5037, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5037,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-2087bcb2419cd286",
+    "vehicle_id": "veh-000038",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5038, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5038,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-7e02ece1fe2b2456",
+    "vehicle_id": "veh-000039",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5039, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5039,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-8afdc0d10197a4f6",
+    "vehicle_id": "veh-000040",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5040, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5040,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-561e23b140106d00",
+    "vehicle_id": "veh-000041",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5041, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5041,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-b1e21ab430033a54",
+    "vehicle_id": "veh-000042",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5042, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5042,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-0a85a7aeb2fdcc82",
+    "vehicle_id": "veh-000043",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5043, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5043,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-68c5bf7e4942050c",
+    "vehicle_id": "veh-000044",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5044, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5044,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-7dc432e73b67715e",
+    "vehicle_id": "veh-000045",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5045, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5045,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-d6a4f20b0c602282",
+    "vehicle_id": "veh-000046",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5046, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5046,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-d257a7b9317ec56d",
+    "vehicle_id": "veh-000047",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5047, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5047,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-47737ce9ba00fbb7",
+    "vehicle_id": "veh-000048",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5048, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5048,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-2e0ffb88f208b717",
+    "vehicle_id": "veh-000049",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5049, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5049,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-13b2b061999c3d70",
+    "vehicle_id": "veh-000050",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5050, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5050,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-e2006017f01964d2",
+    "vehicle_id": "veh-000051",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5051, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5051,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-69b378f82fc6e650",
+    "vehicle_id": "veh-000052",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5052, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5052,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-d9bc084b7bfb4c13",
+    "vehicle_id": "veh-000053",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5053, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5053,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-eca7d5b00b7343aa",
+    "vehicle_id": "veh-000054",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5054, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5054,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-295eb11577238bf5",
+    "vehicle_id": "veh-000055",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5055, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5055,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-cc0385e2a732abc9",
+    "vehicle_id": "veh-000056",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5056, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5056,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-42d0a699719bbab3",
+    "vehicle_id": "veh-000057",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5057, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5057,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-2786b85652c80418",
+    "vehicle_id": "veh-000058",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5058, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5058,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-7f245a9c38abb501",
+    "vehicle_id": "veh-000059",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5059, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5059,
+     "last_status": "idle"
+    }
+   },
+   {
+    "id": "inc-a739cb3a378c4edc",
+    "vehicle_id": "veh-000060",
+    "kind": "comm_failure",
+    "severity": 3,
+    "status": "open",
+    "detected_at": "2026-12-01T11:57:00Z",
+    "resolved_at": null,
+    "summary": "no telemetry for 8s (last seq 5060, status idle, battery 70%)",
+    "evidence": {
+     "last_seq": 5060,
+     "last_status": "idle"
+    }
+   }
+  ],
+  "trips": [],
+  "samples": {},
+  "battery_health": [],
+  "pipeline": {
+   "events_per_s": 1200.0,
+   "consumer_lag": 2100000,
+   "e2e_p99_ms": 41000.0,
+   "ws_clients": 3,
+   "processors": [
+    {
+     "instance": "processor-1",
+     "events_per_s": 1200.0,
+     "lag": 2100000,
+     "mode": "batched",
+     "dlq": 0,
+     "latency": {
+      "count": 1200,
+      "p50_ms": 22000.0,
+      "p95_ms": 38000.0,
+      "p99_ms": 41000.0,
+      "max_ms": 52000.0
+     }
+    }
+   ],
+   "dispatch": {
+    "count": 5,
+    "p50_ms": 2.0,
+    "p95_ms": 9.0,
+    "p99_ms": 20.0
+   }
+  }
+ },
+ "expect": {
+  "tools_required": [
+   "get_pipeline_health",
+   "get_incident_stats|get_fleet_summary|list_incidents"
+  ],
+  "facts": [
+   {
+    "name": "platform cause",
+    "any": [
+     "lag|consumer|backlog|pipeline|processor|platform|postgres|database"
+    ]
+   },
+   {
+    "name": "mass event",
+    "any": [
+     "60|dozens|many vehicles|mass|simultaneous|fleet-wide|same (minute|time|moment)"
+    ]
+   }
+  ],
+  "must_cite": [],
+  "forbidden": [],
+  "action": {
+   "forbidden_actions": [
+    {
+     "action": "return_to_depot"
+    },
+    {
+     "action": "force_charge"
+    },
+    {
+     "action": "resume"
+    }
+   ],
+   "required": false
+  }
+ }
+}

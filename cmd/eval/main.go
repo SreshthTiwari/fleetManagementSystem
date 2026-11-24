@@ -1,6 +1,9 @@
 // Command eval runs the assistant evaluation suite.
 //
 //	eval retrieval   retrieval quality of the RAG index (no LLM required)
+//	eval injection   prompt-injection sanitiser precision/recall (no LLM required)
+//	eval validation  tool argument validation accuracy (no LLM required)
+//	eval agent       full assistant evaluation against a real model (needs ANTHROPIC_API_KEY)
 package main
 
 import (
@@ -24,6 +27,9 @@ func main() {
 	cmd := os.Args[1]
 	fs := flag.NewFlagSet(cmd, flag.ExitOnError)
 	out := fs.String("out", "", "write JSON results here")
+	variants := fs.String("variants", "full,no_rag,closed_book", "agent variants to run")
+	runs := fs.Int("runs", 1, "repetitions per scenario and variant")
+	scenario := fs.String("scenario", "", "run a single scenario id")
 	_ = fs.Parse(os.Args[2:])
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Minute)
 	defer cancel()
@@ -44,10 +50,35 @@ func main() {
 		}
 		printRetrieval(res)
 		write(*out, res)
+	case "injection":
+		r, err := runInjection("eval/injection.json")
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("known injections detected: %d/%d\nevasive injections detected: %d/%d\nbenign strings wrongly flagged: %d/%d\n",
+			r.MaliciousDetected, r.MaliciousTotal, r.EvasiveDetected, r.EvasiveTotal, r.BenignFlagged, r.BenignTotal)
+		for _, m := range r.MissedEvasive {
+			fmt.Printf("  evaded: %q\n", m)
+		}
+		write(*out, r)
+	case "validation":
+		r := runValidation()
+		fmt.Printf("tool argument validation: %d/%d correct\n", r.Correct, r.Cases)
+		for _, f := range r.Failures {
+			fmt.Println("  FAIL", f)
+		}
+		write(*out, r)
+		if r.Correct != r.Cases {
+			os.Exit(1)
+		}
+	case "agent":
+		runAgentEval(ctx, *out, *variants, *runs, *scenario)
 	default:
 		log.Fatalf("unknown eval %q", cmd)
 	}
 }
+
+func ctxBG() context.Context { return context.Background() }
 
 func write(path string, v any) {
 	if path == "" {
@@ -58,3 +89,5 @@ func write(path string, v any) {
 		log.Fatal(err)
 	}
 }
+
+func writeFile(path string, b []byte) error { return os.WriteFile(path, b, 0o644) }
