@@ -1,0 +1,42 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/SreshthTiwari/fleetManagementSystem/internal/dispatch
+cpu: Apple M5
+BenchmarkMatch/naive/vehicles=1000-10         	   22159	     54283 ns/op	       3 B/op	       0 allocs/op
+BenchmarkMatch/naive/vehicles=1000-10         	   22473	     53315 ns/op	       3 B/op	       0 allocs/op
+BenchmarkMatch/naive/vehicles=1000-10         	   21804	     53023 ns/op	       2 B/op	       0 allocs/op
+BenchmarkMatch/grid/vehicles=1000-10          	 1000000	      1297 ns/op	    2641 B/op	       8 allocs/op
+BenchmarkMatch/grid/vehicles=1000-10          	  931068	      1322 ns/op	    2641 B/op	       8 allocs/op
+BenchmarkMatch/grid/vehicles=1000-10          	  924783	      1320 ns/op	    2641 B/op	       8 allocs/op
+BenchmarkMatch/naive/vehicles=10000-10        	    2505	    454038 ns/op	      25 B/op	       0 allocs/op
+BenchmarkMatch/naive/vehicles=10000-10        	    2655	    453963 ns/op	      26 B/op	       0 allocs/op
+BenchmarkMatch/naive/vehicles=10000-10        	    2656	    470218 ns/op	      21 B/op	       0 allocs/op
+BenchmarkMatch/grid/vehicles=10000-10         	  165924	      7346 ns/op	   19547 B/op	      11 allocs/op
+BenchmarkMatch/grid/vehicles=10000-10         	  159361	      7325 ns/op	   19547 B/op	      11 allocs/op
+BenchmarkMatch/grid/vehicles=10000-10         	  166286	      7428 ns/op	   19546 B/op	      11 allocs/op
+BenchmarkMatch/naive/vehicles=50000-10        	     508	   2256624 ns/op	     124 B/op	       0 allocs/op
+BenchmarkMatch/naive/vehicles=50000-10        	     534	   2255321 ns/op	     103 B/op	       0 allocs/op
+BenchmarkMatch/naive/vehicles=50000-10        	     531	   2256468 ns/op	     102 B/op	       0 allocs/op
+BenchmarkMatch/grid/vehicles=50000-10         	   41385	     29204 ns/op	   84373 B/op	      13 allocs/op
+BenchmarkMatch/grid/vehicles=50000-10         	   40646	     29950 ns/op	   84374 B/op	      13 allocs/op
+BenchmarkMatch/grid/vehicles=50000-10         	   40629	     30252 ns/op	   84361 B/op	      13 allocs/op
+PASS
+ok  	github.com/SreshthTiwari/fleetManagementSystem/internal/dispatch	25.855s
+goos: darwin
+goarch: arm64
+pkg: github.com/SreshthTiwari/fleetManagementSystem/internal/events
+cpu: Apple M5
+BenchmarkEncodeJSON-10      	 1143044	      1051 ns/op	    1024 B/op	       6 allocs/op
+BenchmarkEncodeJSON-10      	 1000000	      1090 ns/op	    1024 B/op	       6 allocs/op
+BenchmarkEncodeJSON-10      	 1000000	      1103 ns/op	    1024 B/op	       6 allocs/op
+BenchmarkEncodeBinary-10    	100000000	        10.26 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEncodeBinary-10    	100000000	        10.05 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEncodeBinary-10    	100000000	        10.23 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecodeJSON-10      	  683109	      1733 ns/op	     568 B/op	       5 allocs/op
+BenchmarkDecodeJSON-10      	  689869	      1729 ns/op	     568 B/op	       5 allocs/op
+BenchmarkDecodeJSON-10      	  693482	      1726 ns/op	     568 B/op	       5 allocs/op
+BenchmarkDecodeBinary-10    	21915472	        54.03 ns/op	     120 B/op	       6 allocs/op
+BenchmarkDecodeBinary-10    	22100600	        56.10 ns/op	     120 B/op	       6 allocs/op
+BenchmarkDecodeBinary-10    	21377280	        57.38 ns/op	     120 B/op	       6 allocs/op
+PASS
+ok  	github.com/SreshthTiwari/fleetManagementSystem/internal/events	15.505s
