@@ -1,0 +1,11 @@
+2026/12/05 15:02:34 simulator: 10000 vehicles, report-every=200ms, codec=json, workers=8
+2026/12/05 15:02:39 emitted=249332 (49866 ev/s) acked=249105 errors=0
+2026/12/05 15:02:44 emitted=498079 (49749 ev/s) acked=498017 errors=0
+2026/12/05 15:02:49 emitted=746821 (49748 ev/s) acked=746801 errors=0
+2026/12/05 15:02:54 emitted=995349 (49706 ev/s) acked=995128 errors=0
+2026/12/05 15:02:59 emitted=1244153 (49761 ev/s) acked=1243936 errors=0
+2026/12/05 15:03:04 emitted=1492828 (49735 ev/s) acked=1492580 errors=0
+2026/12/05 15:03:09 emitted=1741563 (49747 ev/s) acked=1741543 errors=0
+2026/12/05 15:03:14 emitted=1990153 (49718 ev/s) acked=1989917 errors=0
+2026/12/05 15:03:19 shutting down: flushing producer
+2026/12/05 15:03:19 done: emitted=2233254 acked=2233254 errors=0

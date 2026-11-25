@@ -1,0 +1,6 @@
+{
+  "processor_down_s": 5,
+  "processed_before_kill": 734766,
+  "peak_backlog_events": 463789,
+  "restart_to_caught_up_s": 7.4
+}
