@@ -1,0 +1,47 @@
+[
+ {
+  "mode": "naive",
+  "instances": 1,
+  "codec": "json",
+  "backlog_events": 1487609,
+  "drained": true,
+  "drain_s": 235.2,
+  "events_per_s": 6325
+ },
+ {
+  "mode": "batched",
+  "instances": 1,
+  "codec": "json",
+  "backlog_events": 1488653,
+  "drained": true,
+  "drain_s": 5.7,
+  "events_per_s": 259308
+ },
+ {
+  "mode": "batched",
+  "instances": 2,
+  "codec": "json",
+  "backlog_events": 1488482,
+  "drained": true,
+  "drain_s": 3.7,
+  "events_per_s": 397612
+ },
+ {
+  "mode": "batched",
+  "instances": 4,
+  "codec": "json",
+  "backlog_events": 1488845,
+  "drained": true,
+  "drain_s": 3.9,
+  "events_per_s": 380827
+ },
+ {
+  "mode": "batched",
+  "instances": 1,
+  "codec": "bin",
+  "backlog_events": 1488858,
+  "drained": true,
+  "drain_s": 3.2,
+  "events_per_s": 472192
+ }
+]
