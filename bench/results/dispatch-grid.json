@@ -1,0 +1,14 @@
+{
+  "concurrency": 64,
+  "duration_s": 20,
+  "requests": 187270,
+  "assigned": 19833,
+  "no_vehicle_409": 167437,
+  "errors": 0,
+  "requests_per_s": 9363.5,
+  "p50_ms": 2.56,
+  "p95_ms": 11.588,
+  "p99_ms": 20.46,
+  "double_assigned_vehicles": 0,
+  "active_trips_in_db": 9993
+}

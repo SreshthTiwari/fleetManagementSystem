@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"time"
 
 	"github.com/twmb/franz-go/pkg/kgo"
@@ -12,8 +13,9 @@ import (
 )
 
 // Ingest consumes telemetry, trips and incidents with a private consumer group
-// per API instance (every instance needs the whole stream) and no committed
-// offsets: on restart the view is rebuilt from Redis and then tails the log.
+// per API process (every instance needs the whole stream) and no committed
+// offsets. The group name carries the start time so a restarted API never waits
+// for the previous incarnation's member to time out: on restart the view is rebuilt from Redis and then tails the log.
 type Ingest struct {
 	view     *View
 	svc      *Service
@@ -26,7 +28,7 @@ type Ingest struct {
 
 func NewIngest(svc *Service, brokers []string, instance string, silence time.Duration) *Ingest {
 	return &Ingest{view: svc.View, svc: svc, hub: svc.Hub, brokers: brokers,
-		group: "api-view-" + instance, silence: silence, lastPoll: make(chan time.Time, 1)}
+		group: fmt.Sprintf("api-view-%s-%d", instance, time.Now().UnixMilli()), silence: silence, lastPoll: make(chan time.Time, 1)}
 }
 
 func (in *Ingest) Run(ctx context.Context) error {
