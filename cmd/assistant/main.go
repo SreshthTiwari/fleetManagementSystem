@@ -64,6 +64,7 @@ func (l *limiter) allow(key string) bool {
 func main() {
 	addr := flag_str("ASSISTANT_ADDR", ":8200")
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer obs.InitTracing(ctx, "fleet-assistant")()
 	defer stop()
 
 	pg, err := db.Connect(ctx, config.Str("POSTGRES_URL", config.DefaultPostgres), 4)

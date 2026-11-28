@@ -32,6 +32,7 @@ func main() {
 	flag.Parse()
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer obs.InitTracing(ctx, "fleet-api")()
 	defer stop()
 
 	pool, err := db.Connect(ctx, config.Str("POSTGRES_URL", config.DefaultPostgres), 24)

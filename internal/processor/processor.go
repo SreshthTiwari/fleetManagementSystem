@@ -19,6 +19,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/trace"
 	"log"
 	"math/rand"
 	"runtime"
@@ -232,6 +234,9 @@ type partOut struct {
 }
 
 func (p *Processor) processBatch(ctx context.Context, recs []*kgo.Record) error {
+	ctx, span := obs.Tracer("fleet/processor").Start(ctx, "processor.batch",
+		trace.WithAttributes(attribute.Int("records", len(recs)), attribute.String("instance", p.cfg.InstanceID)))
+	defer span.End()
 	// 1. Group by partition: a vehicle always maps to one partition, so
 	// processing partitions in parallel preserves per-vehicle order.
 	type key struct {
@@ -294,17 +299,21 @@ func (p *Processor) processBatch(ctx context.Context, recs []*kgo.Record) error 
 	g2, gctx := errgroup.WithContext(ctx)
 	g2.Go(func() error {
 		return p.retry(gctx, "redis", func() error {
+			_, sp := obs.Tracer("fleet/processor").Start(gctx, "sink.redis")
 			t := time.Now()
 			err := p.rm.Write(gctx, states)
+			sp.End()
 			mFlush.WithLabelValues("redis").Observe(time.Since(t).Seconds())
 			return err
 		})
 	})
 	g2.Go(func() error {
 		return p.retry(gctx, "postgres", func() error {
+			_, sp := obs.Tracer("fleet/processor").Start(gctx, "sink.postgres")
 			t := time.Now()
 			err := db.WriteBatch(gctx, p.pg, &db.Batch{Incidents: merged.incidents,
 				Resolutions: merged.resolves, Samples: merged.samples, Health: merged.health, Trips: merged.trips})
+			sp.End()
 			mFlush.WithLabelValues("postgres").Observe(time.Since(t).Seconds())
 			return err
 		})

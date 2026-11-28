@@ -39,6 +39,7 @@ func main() {
 	cfg.Brokers = config.List("KAFKA_BROKERS", config.DefaultBrokers)
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer obs.InitTracing(ctx, "fleet-processor")()
 	defer stop()
 
 	pool, err := db.Connect(ctx, config.Str("POSTGRES_URL", config.DefaultPostgres), 16)

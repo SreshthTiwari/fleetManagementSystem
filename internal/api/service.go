@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"go.opentelemetry.io/otel/attribute"
 	"log"
 	"sort"
 	"strings"
@@ -96,7 +97,10 @@ func validCoord(lat, lon float64) bool {
 func (s *Service) RequestRide(ctx context.Context, rr RideRequest) (db.Trip, error) {
 	start := time.Now()
 	outcome := "error"
+	ctx, span := obs.Tracer("fleet/api").Start(ctx, "dispatch.RequestRide")
 	defer func() {
+		span.SetAttributes(attribute.String("dispatch.outcome", outcome))
+		span.End()
 		d := time.Since(start)
 		mDispatch.WithLabelValues(outcome).Observe(d.Seconds())
 		s.DispatchLat.RecordMany([]time.Duration{d})
@@ -120,7 +124,10 @@ func (s *Service) RequestRide(ctx context.Context, rr RideRequest) (db.Trip, err
 	now := time.Now().UTC()
 
 	for attempt := 0; attempt < 6; attempt++ {
+		_, mspan := obs.Tracer("fleet/api").Start(ctx, "dispatch.match")
 		a, err := s.Matcher.Match(req)
+		mspan.SetAttributes(attribute.Int("attempt", attempt), attribute.String("vehicle", a.VehicleID))
+		mspan.End()
 		if errors.Is(err, dispatch.ErrNoVehicle) {
 			outcome = "no_vehicle"
 			t := db.Trip{ID: tripID, Status: "failed", PickupLat: rr.PickupLat, PickupLon: rr.PickupLon,
@@ -200,8 +207,10 @@ func (s *Service) sendCommand(ctx context.Context, c events.Command) error {
 	if err != nil {
 		return err
 	}
-	return s.Prod.ProduceSync(ctx, &kgo.Record{Topic: events.TopicCommands, Key: []byte(c.VehicleID), Value: b,
-		Headers: []kgo.RecordHeader{{Key: "ct", Value: []byte(events.CTJSON)}}})
+	rec := &kgo.Record{Topic: events.TopicCommands, Key: []byte(c.VehicleID), Value: b,
+		Headers: []kgo.RecordHeader{{Key: "ct", Value: []byte(events.CTJSON)}}}
+	obs.InjectTrace(ctx, rec) // lets a consumer continue the dispatch trace
+	return s.Prod.ProduceSync(ctx, rec)
 }
 
 // CancelTrip cancels a trip that has not yet picked up its passenger.
