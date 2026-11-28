@@ -1,6 +1,22 @@
-# Infrastructure services. Application services, observability and the
-# dashboard are added in later commits.
+# Whole platform with one command:   docker compose up --build
+#   dashboard  http://localhost:3000      (paste a token from API_TOKENS on the login screen)
+#   grafana    http://localhost:3001      (anonymous viewer enabled)
+#   prometheus http://localhost:9091
+# Set ANTHROPIC_API_KEY in the environment to enable the assistant.
 name: fleetmind
+
+x-app-env: &app-env
+  KAFKA_BROKERS: kafka:19092
+  REDIS_ADDR: redis:6379
+  POSTGRES_URL: postgres://fleet:fleet@postgres:5432/fleet?sslmode=disable
+  API_TOKENS: ${API_TOKENS:-operator:dev-operator,agent:dev-agent,viewer:dev-viewer}
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+
+x-app: &app
+  restart: unless-stopped
+  depends_on:
+    migrate: { condition: service_completed_successfully }
+    redis: { condition: service_healthy }
 
 services:
   kafka:
@@ -55,6 +71,79 @@ services:
       interval: 3s
       timeout: 3s
       retries: 20
+
+  migrate:
+    build: { context: ., args: { CMD: migrate } }
+    environment: *app-env
+    depends_on:
+      kafka: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+
+  processor:
+    <<: *app
+    build: { context: ., args: { CMD: processor } }
+    environment: { <<: *app-env, OPS_ADDR: ":9100" }
+    command: ["-ops", ":9100"]
+    deploy: { replicas: 1 }   # scale with: docker compose up --scale processor=4
+
+  api:
+    <<: *app
+    build: { context: ., args: { CMD: api } }
+    environment: { <<: *app-env, OPS_ADDR: ":9101" }
+    command: ["-http", ":8080", "-grpc", ":9090", "-ops", ":9101"]
+    ports: ["8080:8080", "9090:9090"]
+
+  simulator:
+    <<: *app
+    build: { context: ., args: { CMD: simulator } }
+    environment: { <<: *app-env, SIM_VEHICLES: "${SIM_VEHICLES:-10000}", SIM_REPORT_EVERY: "${SIM_REPORT_EVERY:-1s}" }
+    ports: ["8090:8090"]
+
+  mcp:
+    <<: *app
+    build: { context: ., args: { CMD: mcp } }
+    environment:
+      <<: *app-env
+      API_URL: http://api:8080
+      API_TOKEN: ${AGENT_TOKEN:-dev-agent}
+      MCP_TOKEN: ${MCP_TOKEN:-dev-mcp}
+    ports: ["8100:8100"]
+
+  assistant:
+    <<: *app
+    build: { context: ., args: { CMD: assistant } }
+    environment:
+      <<: *app-env
+      MCP_URL: http://mcp:8100/mcp
+      MCP_TOKEN: ${MCP_TOKEN:-dev-mcp}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPS_ADDR: ":9102"
+
+  web:
+    build: ./web
+    ports: ["3000:80"]
+    depends_on: [api, assistant]
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    volumes: ["./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9091:9090"]
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3001:3000"]
+    depends_on: [prometheus]
+
+  otel-collector:
+    image: otel/opentelemetry-collector:0.116.0
+    command: ["--config=/etc/otel/collector.yml"]
+    volumes: ["./deploy/otel/collector.yml:/etc/otel/collector.yml:ro"]
 
 volumes:
   pgdata:

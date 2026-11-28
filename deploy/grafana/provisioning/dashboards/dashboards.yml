@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: fleetmind
+    folder: FleetMind
+    type: file
+    options: { path: /var/lib/grafana/dashboards }
