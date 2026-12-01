@@ -16,7 +16,7 @@ guess. A `ct` header selects the codec (`json` or a compact `bin` layout).
 ## Consequences
 * Old records stay readable, and `replay dlq` can re-drive records once a decoder
   exists for their version.
-* The binary codec encodes in about 10 ns against 1,050 ns for JSON and decodes in
+* The binary codec encodes in about 10 ns against 1,090 ns for JSON and decodes in
   about 55 ns against 1,730 ns (`bench/results/gobench.txt`). In the drain benchmark one
   binary instance finished a 1.49M-event backlog in 3.2 s against 5.7 s for JSON;
   each configuration ran once.

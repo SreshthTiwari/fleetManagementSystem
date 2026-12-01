@@ -22,7 +22,7 @@ that cost is at least the ETA, which grows with distance. A naive matcher (one
 mutex, linear scan) sits behind the same interface as the baseline.
 
 ## Consequences
-* A matcher micro-benchmark shows 2.2 ms (naive) against 32 µs (grid) per match at
+* A matcher micro-benchmark shows 2.26 ms (naive) against 30 µs (grid) per match at
   50k vehicles. Under 64 concurrent HTTP clients with a live 10k fleet, the grid
   matcher sustained 9.4k requests/s against 6.9k, p99 20 ms against 32 ms.
 * Both matchers ended with zero vehicles holding more than one active trip.
