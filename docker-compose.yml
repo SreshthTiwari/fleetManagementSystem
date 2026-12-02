@@ -2,7 +2,7 @@
 #   dashboard  http://localhost:3000      (paste a token from API_TOKENS on the login screen)
 #   grafana    http://localhost:3001      (anonymous viewer enabled)
 #   prometheus http://localhost:9091
-# Set ANTHROPIC_API_KEY in the environment to enable the assistant.
+# Enable the assistant by putting ANTHROPIC_API_KEY or GEMINI_API_KEY in .env (gitignored).
 name: fleetmind
 
 x-app-env: &app-env
@@ -117,6 +117,10 @@ services:
       MCP_URL: http://mcp:8100/mcp
       MCP_TOKEN: ${MCP_TOKEN:-dev-mcp}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      ASSISTANT_MODEL: ${ASSISTANT_MODEL:-}
+      GEMINI_MIN_INTERVAL_MS: ${GEMINI_MIN_INTERVAL_MS:-4000}
       OPS_ADDR: ":9102"
 
   web:
@@ -141,7 +145,7 @@ services:
     depends_on: [prometheus]
 
   otel-collector:
-    image: otel/opentelemetry-collector:0.116.0
+    image: otel/opentelemetry-collector:0.130.0
     command: ["--config=/etc/otel/collector.yml"]
     volumes: ["./deploy/otel/collector.yml:/etc/otel/collector.yml:ro"]
 
