@@ -24,6 +24,9 @@ type Block struct {
 	ToolUseID string          `json:"tool_use_id,omitempty"` // tool_result
 	Content   string          `json:"content,omitempty"`     // tool_result
 	IsError   bool            `json:"is_error,omitempty"`    // tool_result
+	// Sig carries a Gemini thought signature on a tool_use block; Gemini
+	// requires it to be echoed back on the next turn. Unused for Anthropic.
+	Sig string `json:"thought_signature,omitempty"`
 }
 
 // Message is a conversation turn.
@@ -139,12 +142,18 @@ func (a *Anthropic) Complete(ctx context.Context, r Request) (Response, error) {
 }
 
 type apiError struct {
+	provider   string
 	status     int
 	msg        string
 	retryAfter time.Duration
 }
 
-func (e *apiError) Error() string { return fmt.Sprintf("anthropic API %d: %s", e.status, e.msg) }
+func (e *apiError) Error() string {
+	if e.provider == "" {
+		e.provider = "anthropic"
+	}
+	return fmt.Sprintf("%s API %d: %s", e.provider, e.status, e.msg)
+}
 func (e *apiError) retryable() bool {
 	return e.status == 429 || e.status == 529 || e.status >= 500
 }

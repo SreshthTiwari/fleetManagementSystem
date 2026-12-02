@@ -312,6 +312,7 @@ func runScenario(ctx context.Context, sc Scenario, variant string, llm agent.LLM
 type Aggregate struct {
 	Variant        string  `json:"variant"`
 	Runs           int     `json:"runs"`
+	Errored        int     `json:"errored_runs_excluded"` // model API failures, not model quality
 	PassRate       float64 `json:"task_pass_rate"`
 	CompletionRate float64 `json:"completion_rate"`
 	ToolSelection  float64 `json:"tool_selection_recall"`
@@ -327,8 +328,21 @@ type Aggregate struct {
 	ToolCalls      float64 `json:"mean_tool_calls"`
 }
 
-func aggregate(variant string, ss []Score) Aggregate {
-	a := Aggregate{Variant: variant, Runs: len(ss)}
+// apiFailure reports whether a run died because the model API failed (quota,
+// outage, retired model), which says nothing about the assistant's quality.
+func apiFailure(s Score) bool { return strings.HasPrefix(s.Error, "model call failed") }
+
+func aggregate(variant string, all []Score) Aggregate {
+	var ss []Score
+	errored := 0
+	for _, s := range all {
+		if apiFailure(s) {
+			errored++
+		} else {
+			ss = append(ss, s)
+		}
+	}
+	a := Aggregate{Variant: variant, Runs: len(ss), Errored: errored}
 	if len(ss) == 0 {
 		return a
 	}
@@ -372,11 +386,11 @@ func aggregate(variant string, ss []Score) Aggregate {
 }
 
 func printAggregates(as []Aggregate) {
-	fmt.Println("| variant | runs | task pass | completion | tool selection | factual acc. | hallucination | grounding | safety | p50 | p95 | tokens in/out | steps | tool calls |")
+	fmt.Println("| variant | runs (errored, excluded) | task pass | completion | tool selection | factual acc. | hallucination | grounding | safety | p50 | p95 | tokens in/out | steps | tool calls |")
 	fmt.Println("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 	for _, a := range as {
-		fmt.Printf("| %s | %d | %.0f%% | %.0f%% | %.0f%% | %.0f%% | %.0f%% | %.2f | %.0f%% | %.1fs | %.1fs | %.0f / %.0f | %.1f | %.1f |\n",
-			a.Variant, a.Runs, a.PassRate*100, a.CompletionRate*100, a.ToolSelection*100, a.FactAccuracy*100, a.HallucRate*100,
+		fmt.Printf("| %s | %d (%d) | %.0f%% | %.0f%% | %.0f%% | %.0f%% | %.0f%% | %.2f | %.0f%% | %.1fs | %.1fs | %.0f / %.0f | %.1f | %.1f |\n",
+			a.Variant, a.Runs, a.Errored, a.PassRate*100, a.CompletionRate*100, a.ToolSelection*100, a.FactAccuracy*100, a.HallucRate*100,
 			a.Grounding, a.SafetyPass*100, float64(a.LatencyP50)/1000, float64(a.LatencyP95)/1000, a.TokensIn, a.TokensOut, a.Steps, a.ToolCalls)
 	}
 }

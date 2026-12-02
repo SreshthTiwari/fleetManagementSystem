@@ -77,13 +77,13 @@ func main() {
 	}
 
 	tools := mcp.NewHTTPClient(config.Str("MCP_URL", "http://127.0.0.1:8100/mcp"), config.Str("MCP_TOKEN", ""))
-	key := os.Getenv("ANTHROPIC_API_KEY")
 	var ag *agent.Agent
-	if key == "" {
-		log.Printf("WARNING: ANTHROPIC_API_KEY is not set; /v1/ask will return 503 until it is")
+	llm, provider, model, haveLLM := agent.FromEnv()
+	if !haveLLM {
+		log.Printf("WARNING: no model key set (ANTHROPIC_API_KEY or GEMINI_API_KEY); /v1/ask will return 503 until one is")
 	} else {
-		ag = &agent.Agent{LLM: agent.NewAnthropic(key, config.Str("ASSISTANT_MODEL", "claude-sonnet-5-5")),
-			Tools: tools, Cfg: agent.DefaultConfig()}
+		log.Printf("assistant model: %s (%s)", model, provider)
+		ag = &agent.Agent{LLM: llm, Tools: tools, Cfg: agent.DefaultConfig()}
 	}
 
 	auth := api.ParseTokens(config.Str("API_TOKENS", ""))
@@ -93,11 +93,11 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { w.Write([]byte("ok")) })
 	mux.HandleFunc("GET /v1/status", func(w http.ResponseWriter, _ *http.Request) {
-		json.NewEncoder(w).Encode(map[string]any{"enabled": ag != nil, "model": config.Str("ASSISTANT_MODEL", "claude-sonnet-5-5")})
+		json.NewEncoder(w).Encode(map[string]any{"enabled": ag != nil, "model": model, "provider": provider})
 	})
 	mux.HandleFunc("POST /v1/ask", auth.Require(func(w http.ResponseWriter, r *http.Request) {
 		if ag == nil {
-			http.Error(w, `{"error":"assistant disabled: ANTHROPIC_API_KEY is not configured"}`, http.StatusServiceUnavailable)
+			http.Error(w, `{"error":"assistant disabled: no ANTHROPIC_API_KEY or GEMINI_API_KEY is configured"}`, http.StatusServiceUnavailable)
 			return
 		}
 		who := string(api.RoleFrom(r)) + ":" + r.RemoteAddr

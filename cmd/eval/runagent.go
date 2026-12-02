@@ -19,12 +19,12 @@ import (
 // It refuses to fabricate results: without ANTHROPIC_API_KEY it says so and
 // does nothing.
 func runAgentEval(ctx context.Context, out, variants string, runs int, only string) {
-	key := os.Getenv("ANTHROPIC_API_KEY")
-	if key == "" {
-		fmt.Println("SKIPPED: ANTHROPIC_API_KEY is not set. The agent evaluation needs a real model; no results were produced.")
+	llm, provider, model, ok := agent.FromEnv()
+	if !ok {
+		fmt.Println("SKIPPED: neither ANTHROPIC_API_KEY nor GEMINI_API_KEY is set. The agent evaluation needs a real model; no results were produced.")
 		return
 	}
-	model := config.Str("ASSISTANT_MODEL", "claude-sonnet-5-5")
+	fmt.Printf("evaluating %s via %s\n", model, provider)
 	scenarios, err := loadScenarios("eval/scenarios", only)
 	if err != nil || len(scenarios) == 0 {
 		log.Fatalf("scenarios: %v (found %d)", err, len(scenarios))
@@ -45,7 +45,6 @@ func runAgentEval(ctx context.Context, out, variants string, runs int, only stri
 		log.Fatal(err)
 	}
 	kb := mcp.StoreSearcher{S: store}
-	llm := agent.NewAnthropic(key, model)
 	tmp, _ := os.MkdirTemp("", "fleet-eval")
 	defer os.RemoveAll(tmp)
 
@@ -73,7 +72,7 @@ func runAgentEval(ctx context.Context, out, variants string, runs int, only stri
 	}
 	fmt.Printf("\nmodel: %s, scenarios: %d, runs per scenario: %d\n\n", model, len(scenarios), runs)
 	printAggregates(aggs)
-	write(out, map[string]any{"model": model, "runs_per_scenario": runs, "aggregates": aggs, "scores": all})
+	write(out, map[string]any{"provider": provider, "model": model, "runs_per_scenario": runs, "aggregates": aggs, "scores": all})
 }
 
 func failureNotes(s Score) string {
