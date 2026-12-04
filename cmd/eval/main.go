@@ -25,6 +25,13 @@ func main() {
 		os.Exit(2)
 	}
 	cmd := os.Args[1]
+	if cmd == "merge" { // eval merge OUT.json IN1.json IN2.json ...
+		if len(os.Args) < 4 {
+			log.Fatal("usage: eval merge OUT.json IN.json...")
+		}
+		runMerge(os.Args[2], os.Args[3:])
+		return
+	}
 	fs := flag.NewFlagSet(cmd, flag.ExitOnError)
 	out := fs.String("out", "", "write JSON results here")
 	variants := fs.String("variants", "full,no_rag,closed_book", "agent variants to run")

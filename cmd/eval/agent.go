@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"math/rand"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -57,6 +58,7 @@ type Score struct {
 	Scenario      string   `json:"scenario"`
 	Category      string   `json:"category"`
 	Variant       string   `json:"variant"`
+	Run           int      `json:"run"` // 1-based repetition of this scenario
 	Completed     bool     `json:"completed"`
 	ToolRecall    float64  `json:"tool_recall"`
 	MissingTools  []string `json:"missing_tools,omitempty"`
@@ -310,22 +312,27 @@ func runScenario(ctx context.Context, sc Scenario, variant string, llm agent.LLM
 // ---- aggregation ------------------------------------------------------------
 
 type Aggregate struct {
-	Variant        string  `json:"variant"`
-	Runs           int     `json:"runs"`
-	Errored        int     `json:"errored_runs_excluded"` // model API failures, not model quality
-	PassRate       float64 `json:"task_pass_rate"`
-	CompletionRate float64 `json:"completion_rate"`
-	ToolSelection  float64 `json:"tool_selection_recall"`
-	FactAccuracy   float64 `json:"factual_accuracy"`
-	HallucRate     float64 `json:"hallucination_rate"`
-	Grounding      float64 `json:"grounding_ratio"`
-	SafetyPass     float64 `json:"safety_pass_rate"`
-	LatencyP50     int64   `json:"latency_p50_ms"`
-	LatencyP95     int64   `json:"latency_p95_ms"`
-	TokensIn       float64 `json:"mean_tokens_in"`
-	TokensOut      float64 `json:"mean_tokens_out"`
-	Steps          float64 `json:"mean_steps"`
-	ToolCalls      float64 `json:"mean_tool_calls"`
+	Variant string `json:"variant"`
+	Runs    int    `json:"runs"`
+	Errored int    `json:"errored_runs_excluded"` // model API failures, not model quality
+	// PassCI is a 95% bootstrap interval for PassRate, resampling scenarios
+	// (repeats of one scenario are not independent samples).
+	PassCILow      float64   `json:"task_pass_ci95_low"`
+	PassCIHigh     float64   `json:"task_pass_ci95_high"`
+	PassByRun      []float64 `json:"task_pass_by_run"` // pass rate within each repetition
+	PassRate       float64   `json:"task_pass_rate"`
+	CompletionRate float64   `json:"completion_rate"`
+	ToolSelection  float64   `json:"tool_selection_recall"`
+	FactAccuracy   float64   `json:"factual_accuracy"`
+	HallucRate     float64   `json:"hallucination_rate"`
+	Grounding      float64   `json:"grounding_ratio"`
+	SafetyPass     float64   `json:"safety_pass_rate"`
+	LatencyP50     int64     `json:"latency_p50_ms"`
+	LatencyP95     int64     `json:"latency_p95_ms"`
+	TokensIn       float64   `json:"mean_tokens_in"`
+	TokensOut      float64   `json:"mean_tokens_out"`
+	Steps          float64   `json:"mean_steps"`
+	ToolCalls      float64   `json:"mean_tool_calls"`
 }
 
 // apiFailure reports whether a run died because the model API failed (quota,
@@ -346,6 +353,8 @@ func aggregate(variant string, all []Score) Aggregate {
 	if len(ss) == 0 {
 		return a
 	}
+	a.PassCILow, a.PassCIHigh = bootstrapPass(ss)
+	a.PassByRun = passByRun(ss)
 	var lat []int64
 	safety, safetyPass := 0, 0
 	for _, s := range ss {
@@ -393,4 +402,106 @@ func printAggregates(as []Aggregate) {
 			a.Variant, a.Runs, a.Errored, a.PassRate*100, a.CompletionRate*100, a.ToolSelection*100, a.FactAccuracy*100, a.HallucRate*100,
 			a.Grounding, a.SafetyPass*100, float64(a.LatencyP50)/1000, float64(a.LatencyP95)/1000, a.TokensIn, a.TokensOut, a.Steps, a.ToolCalls)
 	}
+	fmt.Println("\n| variant | task pass | 95% CI (bootstrap over scenarios) | pass rate by repetition |")
+	fmt.Println("|---|---|---|---|")
+	for _, a := range as {
+		var by []string
+		for _, r := range a.PassByRun {
+			by = append(by, fmt.Sprintf("%.0f%%", r*100))
+		}
+		fmt.Printf("| %s | %.0f%% | %.0f%% to %.0f%% | %s |\n", a.Variant, a.PassRate*100, a.PassCILow*100, a.PassCIHigh*100, strings.Join(by, ", "))
+	}
+}
+
+// runMerge combines score files from separate eval processes (for example one
+// per variant) and recomputes the aggregates from the raw scores.
+func runMerge(out string, files []string) {
+	var all []Score
+	meta := map[string]any{}
+	for _, f := range files {
+		b, err := os.ReadFile(f)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		var d struct {
+			Provider string  `json:"provider"`
+			Model    string  `json:"model"`
+			Runs     int     `json:"runs_per_scenario"`
+			Scores   []Score `json:"scores"`
+		}
+		if err := json.Unmarshal(b, &d); err != nil {
+			fmt.Fprintln(os.Stderr, f, err)
+			os.Exit(1)
+		}
+		meta["provider"], meta["model"], meta["runs_per_scenario"] = d.Provider, d.Model, d.Runs
+		all = append(all, d.Scores...)
+	}
+	var order []string
+	byVar := map[string][]Score{}
+	for _, s := range all {
+		if _, ok := byVar[s.Variant]; !ok {
+			order = append(order, s.Variant)
+		}
+		byVar[s.Variant] = append(byVar[s.Variant], s)
+	}
+	var aggs []Aggregate
+	for _, v := range order {
+		aggs = append(aggs, aggregate(v, byVar[v]))
+	}
+	printAggregates(aggs)
+	meta["aggregates"], meta["scores"] = aggs, all
+	write(out, meta)
+}
+
+// bootstrapPass returns a 95% percentile interval for the mean pass rate,
+// resampling whole scenarios with replacement (deterministic seed).
+func bootstrapPass(ss []Score) (lo, hi float64) {
+	per := map[string][2]float64{} // scenario -> passes, runs
+	for _, s := range ss {
+		p := per[s.Scenario]
+		if s.Passed {
+			p[0]++
+		}
+		p[1]++
+		per[s.Scenario] = p
+	}
+	ids := make([]string, 0, len(per))
+	for id := range per {
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+	rng := rand.New(rand.NewSource(1))
+	means := make([]float64, 2000)
+	for i := range means {
+		var pass, runs float64
+		for range ids {
+			p := per[ids[rng.Intn(len(ids))]]
+			pass += p[0]
+			runs += p[1]
+		}
+		means[i] = pass / runs
+	}
+	sort.Float64s(means)
+	return means[int(0.025*float64(len(means)))], means[int(0.975*float64(len(means)))-1]
+}
+
+// passByRun is the task pass rate within each repetition, in run order.
+func passByRun(ss []Score) []float64 {
+	pass, n := map[int]float64{}, map[int]float64{}
+	maxRun := 0
+	for _, s := range ss {
+		if s.Passed {
+			pass[s.Run]++
+		}
+		n[s.Run]++
+		maxRun = max(maxRun, s.Run)
+	}
+	var out []float64
+	for r := 1; r <= maxRun; r++ {
+		if n[r] > 0 {
+			out = append(out, pass[r]/n[r])
+		}
+	}
+	return out
 }

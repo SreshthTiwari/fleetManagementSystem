@@ -52,8 +52,8 @@ func runAgentEval(ctx context.Context, out, variants string, runs int, only stri
 	var aggs []Aggregate
 	for _, v := range strings.Split(variants, ",") {
 		var vs []Score
-		for _, sc := range scenarios {
-			for r := 0; r < runs; r++ {
+		for r := 0; r < runs; r++ { // repetition-major: partial results stay balanced across scenarios
+			for _, sc := range scenarios {
 				s, err := runScenario(ctx, sc, v, llm, kb, tmp)
 				if err != nil {
 					log.Fatal(err)
@@ -64,7 +64,11 @@ func runAgentEval(ctx context.Context, out, variants string, runs int, only stri
 				}
 				fmt.Fprintf(os.Stderr, "[%s] %-24s %s %5.1fs tokens=%d/%d tools=%d %s\n", v, sc.ID, status,
 					float64(s.LatencyMs)/1000, s.TokensIn, s.TokensOut, s.ToolCalls, failureNotes(s))
+				s.Run = r + 1
 				vs = append(vs, s)
+				// Persist after every run: a crash or quota stop keeps the work done so far.
+				write(out, map[string]any{"provider": provider, "model": model, "runs_per_scenario": runs, "partial": true,
+					"scores": append(append([]Score(nil), all...), vs...)})
 			}
 		}
 		all = append(all, vs...)

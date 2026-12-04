@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"regexp"
 	"strings"
 	"testing"
@@ -201,5 +202,32 @@ func TestScenarioFixturesServeThroughTools(t *testing.T) {
 		if err != nil || res.IsError {
 			t.Fatalf("%s: %v %+v", sc.ID, err, res)
 		}
+	}
+}
+
+func TestAggregateBootstrapAndRuns(t *testing.T) {
+	var ss []Score
+	for i := 0; i < 10; i++ { // 10 scenarios x 3 runs; scenarios 0-6 always pass
+		for r := 1; r <= 3; r++ {
+			ss = append(ss, Score{Scenario: fmt.Sprintf("s%d", i), Variant: "v", Run: r, Completed: true, Passed: i < 7})
+		}
+	}
+	ss = append(ss, Score{Scenario: "api", Variant: "v", Run: 1, Error: "model call failed: quota"})
+	a := aggregate("v", ss)
+	if a.Runs != 30 || a.Errored != 1 {
+		t.Fatalf("runs=%d errored=%d", a.Runs, a.Errored)
+	}
+	if a.PassRate < 0.699 || a.PassRate > 0.701 {
+		t.Fatalf("pass rate %v", a.PassRate)
+	}
+	if !(a.PassCILow < 0.7 && a.PassCIHigh > 0.7 && a.PassCILow > 0.3 && a.PassCIHigh <= 1) {
+		t.Fatalf("CI %v..%v should bracket 0.7 and be neither degenerate nor absurd", a.PassCILow, a.PassCIHigh)
+	}
+	if len(a.PassByRun) != 3 || a.PassByRun[0] != 0.7 {
+		t.Fatalf("by run %v", a.PassByRun)
+	}
+	all := aggregate("v", []Score{{Scenario: "a", Run: 1, Passed: true}, {Scenario: "b", Run: 1, Passed: true}})
+	if all.PassCILow != 1 || all.PassCIHigh != 1 {
+		t.Fatalf("all-pass CI should be [1,1], got %v..%v", all.PassCILow, all.PassCIHigh)
 	}
 }
