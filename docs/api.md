@@ -99,7 +99,7 @@ cannot change vehicle state; `propose_action` only creates a pending action.
 evidence ids, root causes, recommended actions, `insufficient_evidence`);
 `?stream=1` streams progress as NDJSON. The request needs a bearer token from `API_TOKENS`;
 the service is rate-limited per token and bounded in concurrency.
-It returns `503` unless `ANTHROPIC_API_KEY` is set.
+It returns `503` unless `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` is set.
 
 ## Ops endpoints
 

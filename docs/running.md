@@ -15,14 +15,18 @@ docker compose up --build
 | http://localhost:3001 | Grafana (anonymous viewer), dashboard "FleetMind pipeline" |
 | http://localhost:9091 | Prometheus |
 
-Set `ANTHROPIC_API_KEY` to enable the assistant, `SIM_VEHICLES` and
+Put `GEMINI_API_KEY` (free tier) or `ANTHROPIC_API_KEY` in a `.env` file (gitignored) to enable the assistant;
+set `SIM_VEHICLES` and
 `SIM_REPORT_EVERY` to change the load, and scale consumers with
 `docker compose up --scale processor=4`.
 
-**Not verified:** this stack has not been built or started. Docker was not
-available in the environment where the project was developed, so the Dockerfiles, the compose
-file, nginx config and the Grafana provisioning are checked only for syntax. Expect
-to fix small things on a first run. Everything below was run.
+**Verified:** the stack was built and started with Colima and Docker 29 on an
+Apple M5 (arm64). All services came up, the API reported 10,000 vehicles, all
+Prometheus targets were up, Grafana loaded the provisioned dashboard, and the
+assistant answered a question through nginx. That first run exposed an OTel
+collector image tag that would not execute and a telemetry setting newer
+collectors reject; both are fixed. It has not been tested on x86-64, with
+`--scale processor=N`, or under benchmark load.
 
 ## Native (what was actually exercised)
 
@@ -62,7 +66,7 @@ vehicle, and that an injected overheat becomes an incident.
 
 ## Known limitations
 
-* The agent evaluation has not been run (no API key); see `docs/evaluation.md`.
+* The agent evaluation ran once on a small free-tier model; see `docs/evaluation.md`.
 * The embedder is lexical, and the sanitizer misses paraphrased attacks.
 * Benchmarks come from one machine with one broker and one run per setting.
 * Traces are exported but not continued past Kafka: the simulator ignores the

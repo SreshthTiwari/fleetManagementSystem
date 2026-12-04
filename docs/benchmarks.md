@@ -12,8 +12,8 @@ another system.
   machine**. There is no network between them. Numbers will differ on separate
   hosts, with replicated Kafka, or with fsync-bound storage.
 * Infrastructure ran natively (`scripts/native-infra.sh`), not in containers,
-  because Docker was not available here. The Docker Compose stack in this
-  repository has **not been built or run**.
+  for these runs. The Docker Compose stack was run separately (see
+  `docs/running.md`) but is not what these numbers measure.
 * Each configuration was run **once**. There are no confidence intervals;
   differences of a few tens of percent between single runs should not be
   over-read.
