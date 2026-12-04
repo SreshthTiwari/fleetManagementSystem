@@ -194,8 +194,15 @@ func (g *Gemini) Complete(ctx context.Context, r Request) (Response, error) {
 			return resp, nil
 		}
 		lastErr = err
-		if ae, ok := err.(*apiError); !ok || !ae.retryable() {
+		ae, ok := err.(*apiError)
+		if !ok || !ae.retryable() {
 			return Response{}, err
+		}
+		// A retry delay of minutes means a daily quota, not a burst limit:
+		// waiting would only stall the caller until its own deadline.
+		if ae.retryAfter > 2*time.Minute {
+			ae.msg = fmt.Sprintf("quota exhausted, retry in %s: %s", ae.retryAfter.Round(time.Minute), ae.msg)
+			return Response{}, ae
 		}
 	}
 	return Response{}, lastErr

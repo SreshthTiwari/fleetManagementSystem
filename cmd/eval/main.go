@@ -37,6 +37,7 @@ func main() {
 	variants := fs.String("variants", "full,no_rag,closed_book", "agent variants to run")
 	runs := fs.Int("runs", 1, "repetitions per scenario and variant")
 	scenario := fs.String("scenario", "", "run a single scenario id")
+	resume := fs.Bool("resume", false, "keep completed runs already in -out and run only what is missing")
 	_ = fs.Parse(os.Args[2:])
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Minute)
 	defer cancel()
@@ -79,7 +80,7 @@ func main() {
 			os.Exit(1)
 		}
 	case "agent":
-		runAgentEval(ctx, *out, *variants, *runs, *scenario)
+		runAgentEval(ctx, *out, *variants, *runs, *scenario, *resume)
 	default:
 		log.Fatalf("unknown eval %q", cmd)
 	}

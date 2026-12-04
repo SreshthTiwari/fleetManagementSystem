@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestCleanSchemaDropsUnsupportedKeywords(t *testing.T) {
@@ -98,5 +99,27 @@ func TestGeminiRetriesOn429ThenFailsWithoutLeakingKey(t *testing.T) {
 	}
 	if strings.Contains(err.Error(), "secret-key") {
 		t.Fatal("error leaks the API key")
+	}
+}
+
+// A daily-quota 429 carries a retry delay of hours. The client must return at
+// once instead of sleeping through it until the caller's deadline.
+func TestGeminiDailyQuotaFailsFast(t *testing.T) {
+	calls := 0
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls++
+		w.WriteHeader(429)
+		io.WriteString(w, `{"error":{"message":"daily limit"},"details":[{"retryDelay":"30447s"}]}`)
+	}))
+	defer srv.Close()
+	g := NewGemini("k", "m")
+	g.BaseURL = srv.URL
+	start := time.Now()
+	_, err := g.Complete(context.Background(), Request{Messages: []Message{{Role: "user", Content: []Block{{Type: "text", Text: "x"}}}}, MaxTokens: 10})
+	if err == nil || !strings.Contains(err.Error(), "quota exhausted") {
+		t.Fatalf("want a quota error, got %v", err)
+	}
+	if calls != 1 || time.Since(start) > 2*time.Second {
+		t.Fatalf("should fail on the first call without waiting: calls=%d after %s", calls, time.Since(start))
 	}
 }
