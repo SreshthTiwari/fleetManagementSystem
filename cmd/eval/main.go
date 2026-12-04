@@ -39,7 +39,7 @@ func main() {
 	scenario := fs.String("scenario", "", "run a single scenario id")
 	resume := fs.Bool("resume", false, "keep completed runs already in -out and run only what is missing")
 	_ = fs.Parse(os.Args[2:])
-	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Minute)
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Hour)
 	defer cancel()
 
 	switch cmd {
