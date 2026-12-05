@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
 import { getToken } from '../api'
+import { DEMO, getEngine } from '../demo'
+import { demoAsk } from '../demo/agent'
 
 interface Ev { type: string; step: number; tool?: string; args?: Record<string, unknown>; text?: string; ms?: number }
 interface Report {
@@ -18,6 +20,7 @@ interface Result {
   usage: { input_tokens: number; output_tokens: number }
   latency_ms: number
   steps: number
+  demo?: boolean
   error?: string
   unstructured_answer?: string
 }
@@ -44,6 +47,10 @@ export default function Assistant({ onSelect }: { onSelect: (id: string) => void
     setError('')
     abort.current = new AbortController()
     try {
+      if (DEMO) {
+        setResult(await demoAsk(question, getEngine(), (ev) => setEvents((cur) => [...cur, ev]), abort.current.signal))
+        return
+      }
       const res = await fetch('/assistant/v1/ask?stream=1', {
         method: 'POST',
         signal: abort.current.signal,
@@ -81,9 +88,9 @@ export default function Assistant({ onSelect }: { onSelect: (id: string) => void
 
   const chip = (id: string) =>
     id.startsWith('veh-') ? (
-      <button key={id} onClick={() => onSelect(id)} className="rounded bg-sky-950 px-1.5 py-0.5 font-mono text-[10px] text-sky-300 hover:bg-sky-900">{id}</button>
+      <button key={id} onClick={() => onSelect(id)} className="font-mono text-[11px] text-blue underline decoration-rule underline-offset-2 hover:decoration-blue">{id}</button>
     ) : (
-      <span key={id} className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-300" title={id}>{id.length > 22 ? id.slice(0, 22) + '…' : id}</span>
+      <span key={id} className="font-mono text-[11px] text-faint" title={id}>{id.length > 22 ? id.slice(0, 22) + '…' : id}</span>
     )
 
   const r = result?.report
@@ -91,45 +98,46 @@ export default function Assistant({ onSelect }: { onSelect: (id: string) => void
     <section className="flex h-full flex-col">
       <form onSubmit={(e) => { e.preventDefault(); ask(q) }} className="flex gap-2">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask about incidents, vehicles, performance…" maxLength={2000}
-          className="min-w-0 flex-1 rounded border border-slate-700 bg-slate-950 px-2 py-1.5 text-sm" />
+          className="min-w-0 flex-1 border-b border-rule bg-transparent px-0 py-1.5 outline-none placeholder:text-faint focus:border-ink" />
         {busy ? (
-          <button type="button" onClick={() => abort.current?.abort()} className="rounded border border-slate-600 px-3 text-sm">Stop</button>
+          <button type="button" onClick={() => abort.current?.abort()} className="text-muted hover:text-ink">Stop</button>
         ) : (
-          <button className="rounded bg-sky-600 px-3 text-sm text-white disabled:opacity-40" disabled={!q.trim()}>Ask</button>
+          <button className="rounded-sm bg-ink px-3 text-paper disabled:opacity-40" disabled={!q.trim()}>Ask</button>
         )}
       </form>
+      {DEMO && <p className="mt-3 text-xs text-faint">Demo: a scripted agent. It queries the simulated fleet live, but follows a fixed plan; no language model is called.</p>}
       {events.length === 0 && !result && !busy && (
-        <ul className="mt-3 space-y-1 text-xs text-slate-400">
-          {EXAMPLES.map((x) => <li key={x}><button onClick={() => { setQ(x); ask(x) }} className="text-left hover:text-sky-300">› {x}</button></li>)}
+        <ul className="mt-4 space-y-2 text-muted">
+          {EXAMPLES.map((x) => <li key={x}><button onClick={() => { setQ(x); ask(x) }} className="text-left underline decoration-rule underline-offset-4 hover:decoration-ink hover:text-ink">{x}</button></li>)}
         </ul>
       )}
-      {error && <p className="mt-3 rounded bg-red-950 px-2 py-1 text-xs text-red-200">{error}</p>}
-      <div className="mt-3 min-h-0 flex-1 space-y-3 overflow-y-auto pr-1 text-sm">
+      {error && <p className="mt-3 text-hot">{error}</p>}
+      <div className="mt-3 min-h-0 flex-1 space-y-3 overflow-y-auto pr-1 ">
         {events.length > 0 && (
-          <ol className="space-y-1 border-l border-slate-700 pl-3 text-xs">
+          <ol className="space-y-1 border-l border-rule pl-3 text-xs">
             {events.map((e, i) => (
-              <li key={i} className={e.type === 'warning' ? 'text-amber-300' : 'text-slate-400'}>
-                {e.type === 'tool_call' && <><span className="text-sky-300">{e.tool}</span> <span className="font-mono text-slate-500">{JSON.stringify(e.args)}</span></>}
-                {e.type === 'tool_result' && <span className="text-slate-500">↳ {e.ms} ms</span>}
+              <li key={i} className={e.type === 'warning' ? 'text-warn' : 'text-muted'}>
+                {e.type === 'tool_call' && <><span className="font-medium text-ink">{e.tool}</span> <span className="font-mono text-faint">{JSON.stringify(e.args)}</span></>}
+                {e.type === 'tool_result' && <span className="text-faint">↳ {e.ms} ms</span>}
                 {e.type === 'thinking' && <span className="italic">{e.text}</span>}
                 {e.type === 'warning' && <>⚠ {e.text}</>}
-                {e.type === 'report' && <span className="text-emerald-300">report submitted</span>}
+                {e.type === 'report' && <span className="text-ink">report submitted</span>}
               </li>
             ))}
-            {busy && <li className="text-slate-500">working…</li>}
+            {busy && <li className="text-faint">working…</li>}
           </ol>
         )}
-        {result?.error && <p className="rounded bg-red-950 px-2 py-1 text-xs text-red-200">{result.error}{result.unstructured_answer ? `: ${result.unstructured_answer}` : ''}</p>}
+        {result?.error && <p className="text-hot">{result.error}{result.unstructured_answer ? `: ${result.unstructured_answer}` : ''}</p>}
         {r && (
-          <article className="space-y-3 rounded border border-slate-700 bg-slate-900 p-3">
-            <p className="text-slate-100">{r.summary}</p>
-            {r.insufficient_evidence && <p className="rounded bg-amber-950 px-2 py-1 text-xs text-amber-200">The tools did not provide enough evidence for a firm conclusion.</p>}
+          <article className="space-y-4 border-t border-rule pt-3">
+            <p className="text-ink">{r.summary}</p>
+            {r.insufficient_evidence && <p className="text-xs text-warn">The tools did not provide enough evidence for a firm conclusion.</p>}
             {r.root_causes.length > 0 && (
               <div>
-                <h4 className="text-xs font-semibold uppercase text-slate-500">Likely root cause</h4>
+                <h4 className="text-xs font-medium text-muted">Likely root cause</h4>
                 {r.root_causes.map((c, i) => (
                   <div key={i} className="mt-1 text-xs">
-                    <span className="text-slate-200">{c.hypothesis}</span> <span className="text-slate-500">({c.confidence} confidence)</span>
+                    <span className="text-ink">{c.hypothesis}</span> <span className="text-faint">({c.confidence} confidence)</span>
                     <div className="mt-0.5 flex flex-wrap gap-1">{c.evidence_ids.map(chip)}</div>
                   </div>
                 ))}
@@ -137,26 +145,26 @@ export default function Assistant({ onSelect }: { onSelect: (id: string) => void
             )}
             {r.findings.length > 0 && (
               <div>
-                <h4 className="text-xs font-semibold uppercase text-slate-500">Findings</h4>
+                <h4 className="text-xs font-medium text-muted">Findings</h4>
                 <ul className="mt-1 space-y-1.5 text-xs">
-                  {r.findings.map((f, i) => <li key={i}><span className="text-slate-300">{f.claim}</span><div className="mt-0.5 flex flex-wrap gap-1">{f.evidence_ids.map(chip)}</div></li>)}
+                  {r.findings.map((f, i) => <li key={i}><span className="text-ink">{f.claim}</span><div className="mt-0.5 flex flex-wrap gap-1">{f.evidence_ids.map(chip)}</div></li>)}
                 </ul>
               </div>
             )}
             {r.recommended_actions.length > 0 && (
               <div>
-                <h4 className="text-xs font-semibold uppercase text-slate-500">Recommended</h4>
-                <ul className="mt-1 space-y-1 text-xs text-slate-300">
-                  {r.recommended_actions.map((a, i) => <li key={i}>{a.action}{a.vehicle_id && <> {chip(a.vehicle_id)}</>}: <span className="text-slate-400">{a.rationale}</span></li>)}
+                <h4 className="text-xs font-medium text-muted">Recommended</h4>
+                <ul className="mt-1 space-y-1 text-xs text-ink">
+                  {r.recommended_actions.map((a, i) => <li key={i}>{a.action}{a.vehicle_id && <> {chip(a.vehicle_id)}</>}: <span className="text-muted">{a.rationale}</span></li>)}
                 </ul>
               </div>
             )}
-            {result.proposed_action_ids.length > 0 && <p className="text-xs text-amber-200">{result.proposed_action_ids.length} action(s) proposed. Review them in the Actions tab; nothing has been executed.</p>}
-            <footer className="border-t border-slate-800 pt-2 text-[11px] text-slate-500">
+            {result.proposed_action_ids.length > 0 && <p className="text-xs text-warn">{result.proposed_action_ids.length} action(s) proposed. Review them in the Actions tab; nothing has been executed.</p>}
+            <footer className="border-t border-rule pt-2 text-xs text-faint">
               grounding {Math.round(result.grounding.ratio * 100)}% ({result.grounding.supported}/{result.grounding.claims} claims cite tool evidence)
-              {result.grounding.invalid_evidence_ids?.length ? <span className="text-red-300"> · unverified ids: {result.grounding.invalid_evidence_ids.join(', ')}</span> : null}
-              {' · '}{result.steps} steps · {(result.latency_ms / 1000).toFixed(1)}s · {result.usage.input_tokens + result.usage.output_tokens} tokens
-              {result.injection_attempts.length > 0 && <span className="text-amber-300"> · {result.injection_attempts.length} suspected injection attempt(s) neutralised</span>}
+              {result.grounding.invalid_evidence_ids?.length ? <span className="text-hot"> · unverified ids: {result.grounding.invalid_evidence_ids.join(', ')}</span> : null}
+              {' · '}{result.steps} steps · {(result.latency_ms / 1000).toFixed(1)}s{result.demo ? ' · scripted demo agent, no LLM call' : ` · ${result.usage.input_tokens + result.usage.output_tokens} tokens`}
+              {result.injection_attempts.length > 0 && <span className="text-warn"> · {result.injection_attempts.length} suspected injection attempt(s) neutralised</span>}
             </footer>
           </article>
         )}

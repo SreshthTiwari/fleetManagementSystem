@@ -1,3 +1,6 @@
+import { DEMO } from './demo'
+import { DemoError } from './demo/engine'
+import { demoRequest } from './demo/router'
 import type { Action, Incident, SystemStats, Trip } from './types'
 
 const TOKEN_KEY = 'fleetmind.token'
@@ -13,6 +16,14 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  if (DEMO) {
+    try {
+      return demoRequest(path, init) as T
+    } catch (e) {
+      if (e instanceof DemoError) throw new ApiError(e.status, e.message)
+      throw e
+    }
+  }
   const res = await fetch(path, {
     ...init,
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}`, ...init.headers },

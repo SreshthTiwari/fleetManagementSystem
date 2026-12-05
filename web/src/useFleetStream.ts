@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, getToken } from './api'
+import { DEMO, getEngine } from './demo'
 import { applyVehicles } from './lib'
 import type { Action, Compact, Incident, Summary, SystemStats, Vehicle } from './types'
 
@@ -55,6 +56,48 @@ export function useFleetStream(onIncident?: (i: Incident) => void): Stream {
       }, 250)
     }
 
+    const handle = (m: { t: string; d: unknown }) => {
+      switch (m.t) {
+        case 'snap':
+          applyVehicles(vehicles.current, m.d as Compact[], true)
+          bump()
+          break
+        case 'v':
+          applyVehicles(vehicles.current, m.d as Compact[], false)
+          bump()
+          break
+        case 'sum':
+          setSummary(m.d as Summary)
+          break
+        case 'sys': {
+          const s = m.d as SystemStats
+          setSystem(s)
+          setHistory((h) => [...h.slice(-89), { t: Date.now(), eps: s.events_per_s, p99: s.e2e_p99_ms, lag: s.consumer_lag }])
+          break
+        }
+        case 'inc': {
+          const i = m.d as Incident
+          setIncidents((cur) => {
+            if (i.resolved) return cur.filter((x) => !(x.vehicle_id === i.vehicle_id && x.kind === i.kind))
+            if (cur.some((x) => x.id === i.id)) return cur
+            return [i, ...cur].slice(0, 100)
+          })
+          if (!i.resolved) cb.current?.(i)
+          break
+        }
+        case 'action': {
+          const a = m.d as Action
+          setActions((cur) => [a, ...cur.filter((x) => x.id !== a.id)].slice(0, 50))
+          break
+        }
+      }
+    }
+
+    if (DEMO) {
+      setConn('open')
+      return getEngine().connect(handle)
+    }
+
     const connect = () => {
       setConn('connecting')
       const proto = location.protocol === 'https:' ? 'wss' : 'ws'
@@ -63,43 +106,7 @@ export function useFleetStream(onIncident?: (i: Incident) => void): Stream {
         setConn('open')
         retry = 500
       }
-      ws.onmessage = (e) => {
-        const m = JSON.parse(e.data) as { t: string; d: unknown }
-        switch (m.t) {
-          case 'snap':
-            applyVehicles(vehicles.current, m.d as Compact[], true)
-            bump()
-            break
-          case 'v':
-            applyVehicles(vehicles.current, m.d as Compact[], false)
-            bump()
-            break
-          case 'sum':
-            setSummary(m.d as Summary)
-            break
-          case 'sys': {
-            const s = m.d as SystemStats
-            setSystem(s)
-            setHistory((h) => [...h.slice(-89), { t: Date.now(), eps: s.events_per_s, p99: s.e2e_p99_ms, lag: s.consumer_lag }])
-            break
-          }
-          case 'inc': {
-            const i = m.d as Incident
-            setIncidents((cur) => {
-              if (i.resolved) return cur.filter((x) => !(x.vehicle_id === i.vehicle_id && x.kind === i.kind))
-              if (cur.some((x) => x.id === i.id)) return cur
-              return [i, ...cur].slice(0, 100)
-            })
-            if (!i.resolved) cb.current?.(i)
-            break
-          }
-          case 'action': {
-            const a = m.d as Action
-            setActions((cur) => [a, ...cur.filter((x) => x.id !== a.id)].slice(0, 50))
-            break
-          }
-        }
-      }
+      ws.onmessage = (e) => handle(JSON.parse(e.data))
       ws.onclose = () => {
         setConn('closed')
         if (!stopped) setTimeout(connect, (retry = Math.min(retry * 2, 8000)))

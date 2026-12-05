@@ -5,6 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 // In development the dashboard proxies to the locally running services; in
 // docker-compose nginx does the same job (see nginx.conf).
 export default defineConfig({
+  // Relative asset paths so the static demo works under a GitHub Pages sub-path.
+  base: './',
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,

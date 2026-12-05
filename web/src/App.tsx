@@ -2,6 +2,8 @@ import { useCallback, useMemo, useState } from 'react'
 import type { LatLng } from 'leaflet'
 import { api, clearToken, getToken } from './api'
 import Actions from './components/Actions'
+import DemoControls from './components/DemoControls'
+import { DEMO } from './demo'
 import Assistant from './components/Assistant'
 import Incidents from './components/Incidents'
 import Login from './components/Login'
@@ -10,12 +12,12 @@ import SummaryTiles from './components/Summary'
 import SystemPanel from './components/SystemPanel'
 import VehiclePanel from './components/VehiclePanel'
 import { useFleetStream } from './useFleetStream'
-import type { Trip } from './types'
+import { STATUS_COLOR, type Trip } from './types'
 
 type Tab = 'incidents' | 'actions' | 'assistant'
 
 export default function App() {
-  const [authed, setAuthed] = useState(!!getToken())
+  const [authed, setAuthed] = useState(DEMO || !!getToken())
   if (!authed) return <Login onDone={() => setAuthed(true)} />
   return <Dashboard onLogout={() => { clearToken(); setAuthed(false) }} />
 }
@@ -46,19 +48,18 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
   }, [flash])
 
   return (
-    <div className="flex h-full flex-col">
-      <header className="flex flex-wrap items-center gap-3 border-b border-slate-800 px-4 py-2">
-        <h1 className="text-base font-semibold tracking-tight">FleetMind</h1>
-        <span className={`rounded-full px-2 py-0.5 text-[11px] ${s.conn === 'open' ? 'bg-emerald-900 text-emerald-200' : 'bg-amber-900 text-amber-200'}`}>
-          {s.conn === 'open' ? 'live' : s.conn}
-        </span>
+    <div className="flex h-full flex-col bg-paper">
+      <header className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-rule px-5 py-2.5">
+        <h1 className="text-[15px] font-semibold">FleetMind</h1>
         <SummaryTiles s={s.summary} open={s.incidents.length} />
-        <div className="ml-auto flex items-center gap-2">
+        {s.conn !== 'open' && <span className="text-warn">{s.conn}</span>}
+        <div className="ml-auto flex items-center gap-4">
+          {DEMO && <DemoControls onMessage={flash} />}
           <button onClick={() => { setRideMode((m) => !m); setLastTrip(null) }}
-            className={`rounded border px-3 py-1 text-sm ${rideMode ? 'border-emerald-500 bg-emerald-950 text-emerald-200' : 'border-slate-700 text-slate-300 hover:bg-slate-800'}`}>
-            {rideMode ? 'Click pickup, then drop-off…' : 'Request ride'}
+            className={`rounded-sm px-3 py-1.5 ${rideMode ? 'bg-blue text-white' : 'bg-ink text-paper'}`}>
+            {rideMode ? 'Click pickup, then drop-off' : 'Request ride'}
           </button>
-          <button onClick={onLogout} className="text-sm text-slate-400 hover:text-white">Sign out</button>
+          {!DEMO && <button onClick={onLogout} className="text-muted hover:text-ink">Sign out</button>}
         </div>
       </header>
 
@@ -71,25 +72,27 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
               <VehiclePanel vehicle={vehicle} incidents={s.incidents} onClose={() => setSelected(null)} onMessage={flash} />
             </div>
           )}
-          {toast && <div role="status" className="absolute left-1/2 top-4 z-[1000] -translate-x-1/2 rounded bg-slate-800 px-4 py-2 text-sm shadow-lg">{toast}</div>}
+          {toast && <div role="status" className="absolute left-1/2 top-4 z-[1000] -translate-x-1/2 rounded-sm bg-ink px-4 py-2 text-paper shadow-md">{toast}</div>}
           <Legend />
         </div>
 
-        <aside className="flex w-[26rem] shrink-0 flex-col border-l border-slate-800 bg-slate-950">
-          <div className="border-b border-slate-800 p-4"><SystemPanel s={s} /></div>
-          <nav className="flex border-b border-slate-800 text-sm" role="tablist">
+        <aside className="flex w-[24rem] shrink-0 flex-col border-l border-rule bg-panel">
+          <nav className="flex gap-5 border-b border-rule px-4" role="tablist">
             {(['incidents', 'actions', 'assistant'] as Tab[]).map((t) => (
               <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-                className={`flex-1 px-3 py-2 capitalize ${tab === t ? 'border-b-2 border-sky-500 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
-                {t}{t === 'actions' && pendingCount > 0 && <span className="ml-1.5 rounded-full bg-amber-600 px-1.5 text-[11px] text-white">{pendingCount}</span>}
+                className={`-mb-px border-b py-2.5 capitalize ${tab === t ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}>
+                {t}
+                {t === 'incidents' && s.incidents.length > 0 && <span className="ml-1 text-muted">{s.incidents.length}</span>}
+                {t === 'actions' && pendingCount > 0 && <span className="ml-1 text-warn">{pendingCount}</span>}
               </button>
             ))}
           </nav>
-          <div className="min-h-0 flex-1 overflow-y-auto p-4">
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
             {tab === 'incidents' && <Incidents items={s.incidents} selected={selected} onSelect={setSelected} />}
             {tab === 'actions' && <Actions items={s.actions} onSelect={setSelected} />}
             {tab === 'assistant' && <Assistant onSelect={setSelected} />}
           </div>
+          <div className="border-t border-rule px-4 py-3"><SystemPanel s={s} /></div>
         </aside>
       </main>
     </div>
@@ -97,11 +100,11 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
 }
 
 function Legend() {
-  const items: [string, string][] = [['idle', '#38bdf8'], ['en route', '#fbbf24'], ['on trip', '#4ade80'], ['charging', '#c084fc'], ['fault', '#f87171'], ['offline', '#64748b']]
+  const items: [string, string][] = [['idle', STATUS_COLOR.idle], ['en route', STATUS_COLOR.en_route], ['on trip', STATUS_COLOR.on_trip], ['charging', STATUS_COLOR.charging], ['fault', STATUS_COLOR.fault], ['offline', STATUS_COLOR.offline]]
   return (
-    <div className="absolute bottom-4 right-4 z-[1000] rounded border border-slate-700 bg-slate-900/90 px-3 py-2 text-xs">
+    <div className="absolute bottom-6 right-4 z-[1000] border border-rule bg-panel/95 px-3 py-2 text-xs text-muted">
       {items.map(([l, c]) => <div key={l} className="flex items-center gap-2"><span className="h-2 w-2" style={{ background: c }} />{l}</div>)}
-      <div className="mt-1 flex items-center gap-2 text-slate-400"><span className="h-2.5 w-2.5 rounded-full border-2 border-red-400" />critical incident</div>
+      <div className="mt-1 flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full border-2 border-[#d63a2f]" />critical incident</div>
     </div>
   )
 }
