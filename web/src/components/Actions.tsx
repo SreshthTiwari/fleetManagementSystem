@@ -21,30 +21,29 @@ export default function Actions({ items, onSelect }: { items: Action[]; onSelect
   }
   return (
     <section>
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Awaiting approval ({pending.length})</h2>
-      {err && <p className="mb-2 rounded bg-red-950 px-2 py-1 text-xs text-red-200">{err}</p>}
-      <ul className="space-y-2">
-        {pending.length === 0 && <li className="text-sm text-slate-500">Nothing pending.</li>}
+      {err && <p className="mb-3 text-hot">{err}</p>}
+      {pending.length === 0 && <p className="text-muted">Nothing is waiting for approval.</p>}
+      <ul className="-mx-4 divide-y divide-rule">
         {pending.map((a) => (
-          <li key={a.id} className="rounded border border-amber-800/60 bg-amber-950/30 p-2 text-xs">
+          <li key={a.id} className="px-4 py-2.5">
             <div className="flex items-center gap-2">
-              <span className="font-semibold text-amber-200">{a.action.replace(/_/g, ' ')}</span>
-              <button onClick={() => onSelect(a.vehicle_id)} className="font-mono text-sky-300 hover:underline">{a.vehicle_id}</button>
-              <span className="ml-auto rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">{a.requested_by === 'agent' ? 'AI proposed' : `by ${a.requested_by}`}</span>
+              <span className="font-medium">{a.action.replace(/_/g, ' ')}</span>
+              <button onClick={() => onSelect(a.vehicle_id)} className="font-mono text-xs text-blue hover:underline">{a.vehicle_id}</button>
+              <span className="ml-auto text-xs text-muted">{a.requested_by === 'agent' ? 'proposed by the assistant' : `by ${a.requested_by}`}</span>
             </div>
-            <p className="mt-1 text-slate-300">{a.reason}</p>
-            <div className="mt-2 flex gap-2">
-              <button disabled={busy === a.id} onClick={() => decide(a.id, 'approve')} className="rounded bg-emerald-600 px-2 py-1 text-white disabled:opacity-50">Approve &amp; execute</button>
-              <button disabled={busy === a.id} onClick={() => decide(a.id, 'reject')} className="rounded border border-slate-600 px-2 py-1 text-slate-300 disabled:opacity-50">Reject</button>
+            <p className="mt-0.5 text-muted">{a.reason}</p>
+            <div className="mt-2 flex items-center gap-3">
+              <button disabled={busy === a.id} onClick={() => decide(a.id, 'approve')} className="rounded-sm bg-ink px-2.5 py-1 text-xs text-paper disabled:opacity-50">Approve</button>
+              <button disabled={busy === a.id} onClick={() => decide(a.id, 'reject')} className="text-xs text-muted underline-offset-2 hover:underline disabled:opacity-50">Reject</button>
             </div>
           </li>
         ))}
       </ul>
       {recent.length > 0 && (
         <>
-          <h3 className="mb-1 mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">Recent decisions</h3>
-          <ul className="space-y-1 text-xs text-slate-400">
-            {recent.map((a) => <li key={a.id}><span className="font-mono">{a.vehicle_id}</span> {a.action.replace(/_/g, ' ')}: <span className="text-slate-200">{a.status}</span></li>)}
+          <h3 className="mb-1 mt-5 text-xs text-faint">Decided</h3>
+          <ul className="space-y-0.5 text-muted">
+            {recent.map((a) => <li key={a.id}><span className="font-mono text-xs">{a.vehicle_id}</span> {a.action.replace(/_/g, ' ')}, {a.status}</li>)}
           </ul>
         </>
       )}

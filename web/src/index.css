@@ -1,8 +1,26 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-paper: #f6f5f2;
+  --color-panel: #fbfaf8;
+  --color-ink: #1a1a1a;
+  --color-muted: #6f6d68;
+  --color-faint: #a3a09a;
+  --color-rule: #e3e1db;
+  --color-hot: #b83a2b;
+  --color-warn: #a8741a;
+  --color-blue: #2a4fb5;
+}
+
 html, body, #root { height: 100%; }
-body { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; }
-.leaflet-container { background: #0b1120; }
+body { margin: 0; font-family: var(--font-sans); font-size: 13px; color: var(--color-ink); background: var(--color-paper); -webkit-font-smoothing: antialiased; }
+button { cursor: pointer; }
+.leaflet-container { background: #e9e7e2; font-family: var(--font-sans); }
+.leaflet-control-attribution { background: rgba(251,250,248,.85) !important; color: var(--color-muted) !important; }
+/* Standard OSM colours, slightly softened so the vehicles stand out. */
+.soft-tiles { filter: saturate(0.7) brightness(1.03) contrast(0.95); }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #d4d1ca; border-radius: 4px; }

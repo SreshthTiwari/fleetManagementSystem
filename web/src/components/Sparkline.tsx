@@ -14,9 +14,9 @@ export default function Sparkline({ values, color, height = 36, label, format }:
   const last = values.length ? values[values.length - 1] : 0
   return (
     <div>
-      <div className="flex items-baseline justify-between text-xs text-slate-400">
+      <div className="flex items-baseline justify-between text-xs text-muted">
         <span>{label}</span>
-        <span className="font-mono text-sm text-slate-100">{format(last)}</span>
+        <span className="font-mono text-ink">{format(last)}</span>
       </div>
       <svg viewBox={`0 0 ${w} ${height}`} className="mt-1 w-full" role="img" aria-label={`${label} history`}>
         {values.length > 1 && <polyline fill="none" stroke={color} strokeWidth="1.5" points={pts} />}

@@ -1,15 +1,15 @@
 export const STATUS = ['idle', 'en_route', 'on_trip', 'charging', 'fault', 'offline'] as const
 export type Status = (typeof STATUS)[number]
 
-// Colours chosen to stay distinguishable on a dark basemap and for common
-// colour-vision deficiencies (blue/orange/purple vs green/red pairs).
+// Saturated enough to read on a light basemap (drawn with a white outline). Blue /
+// amber / purple stay distinguishable for common colour-vision deficiencies.
 export const STATUS_COLOR: Record<Status, string> = {
-  idle: '#38bdf8',
-  en_route: '#fbbf24',
-  on_trip: '#4ade80',
-  charging: '#c084fc',
-  fault: '#f87171',
-  offline: '#64748b',
+  idle: '#2f7de1',
+  en_route: '#e8960c',
+  on_trip: '#1f9d55',
+  charging: '#8e44c9',
+  fault: '#d63a2f',
+  offline: '#6b7280',
 }
 
 /** Compact vehicle as sent over the WebSocket: [id, lat, lon, status, battery, speed, heading]. */

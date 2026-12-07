@@ -78,13 +78,16 @@ class VehicleLayer extends L.Layer {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
     const size = this.map.getSize()
-    const r = Math.max(1.5, Math.min(5, (this.map.getZoom() - 9) * 0.9))
+    const r = Math.max(2, Math.min(6, (this.map.getZoom() - 9) * 1.1))
+    ctx.strokeStyle = 'rgba(255,255,255,0.95)'
+    ctx.lineWidth = 1
     for (const v of this.table.values()) {
       const p = this.project(v.lat, v.lon)
       if (p.x < -8 || p.y < -8 || p.x > size.x + 8 || p.y > size.y + 8) continue
       ctx.fillStyle = STATUS_COLOR[v.status]
       ctx.globalAlpha = v.status === 'offline' ? 0.55 : 0.9
       ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2)
+      ctx.strokeRect(p.x - r, p.y - r, r * 2, r * 2)
     }
     ctx.globalAlpha = 1
     const ring = (id: string, color: string, width: number, extra: number) => {
@@ -97,8 +100,8 @@ class VehicleLayer extends L.Layer {
       ctx.arc(p.x, p.y, r + extra, 0, Math.PI * 2)
       ctx.stroke()
     }
-    this.highlight.forEach((id) => ring(id, '#f87171', 2, 5))
-    if (this.selected) ring(this.selected, '#ffffff', 2, 7)
+    this.highlight.forEach((id) => ring(id, '#d63a2f', 2.5, 5))
+    if (this.selected) ring(this.selected, '#1a1a1a', 2.5, 7)
   }
 }
 
@@ -123,9 +126,12 @@ export default function MapView({ vehicles, tick, selected, highlight, onSelect,
   rideRef.current = { rideMode, onRidePoints, onSelect }
 
   useEffect(() => {
-    const m = L.map(el.current!, { center: [37.755, -122.445], zoom: 12, zoomControl: true, preferCanvas: true })
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '© OpenStreetMap, © CARTO', maxZoom: 19,
+    const m = L.map(el.current!, { center: [37.762, -122.447], zoom: 13, zoomControl: true, preferCanvas: true })
+    // CARTO's dark tiles now require an API key, so use OpenStreetMap tiles and soften
+    // them with a CSS filter (see .soft-tiles in index.css). Fine for a low-traffic demo; use a
+    // keyed provider for real traffic (OSM tile usage policy).
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors', maxZoom: 19, className: 'soft-tiles',
     }).addTo(m)
     const vl = new VehicleLayer(vehicles)
     vl.addTo(m)
@@ -135,7 +141,7 @@ export default function MapView({ vehicles, tick, selected, highlight, onSelect,
       if (rideMode) {
         picks.current.push(e.latlng)
         og.clearLayers()
-        picks.current.forEach((p, i) => L.circleMarker(p, { radius: 7, color: i === 0 ? '#4ade80' : '#f87171', fillOpacity: 0.9 }).addTo(og))
+        picks.current.forEach((p, i) => L.circleMarker(p, { radius: 7, color: i === 0 ? '#1f9d55' : '#d63a2f', fillOpacity: 0.9 }).addTo(og))
         if (picks.current.length === 2) {
           onRidePoints(picks.current[0], picks.current[1])
           picks.current = []
@@ -168,11 +174,11 @@ export default function MapView({ vehicles, tick, selected, highlight, onSelect,
     overlay.current.clearLayers()
     const a = L.latLng(lastTrip.pickup_lat, lastTrip.pickup_lon)
     const b = L.latLng(lastTrip.drop_lat, lastTrip.drop_lon)
-    L.polyline([a, b], { color: '#4ade80', weight: 2, dashArray: '6 6' }).addTo(overlay.current)
-    L.circleMarker(a, { radius: 7, color: '#4ade80' }).addTo(overlay.current)
-    L.circleMarker(b, { radius: 7, color: '#f87171' }).addTo(overlay.current)
+    L.polyline([a, b], { color: '#1a1a1a', weight: 2, dashArray: '6 6' }).addTo(overlay.current)
+    L.circleMarker(a, { radius: 7, color: '#1f9d55' }).addTo(overlay.current)
+    L.circleMarker(b, { radius: 7, color: '#d63a2f' }).addTo(overlay.current)
     const v = lastTrip.vehicle_id ? vehicles.get(lastTrip.vehicle_id) : undefined
-    if (v) L.polyline([[v.lat, v.lon], a], { color: '#fbbf24', weight: 2 }).addTo(overlay.current)
+    if (v) L.polyline([[v.lat, v.lon], a], { color: '#e8960c', weight: 2 }).addTo(overlay.current)
   }, [lastTrip, vehicles])
 
   return <div ref={el} className={`h-full w-full ${rideMode ? 'cursor-crosshair' : ''}`} />

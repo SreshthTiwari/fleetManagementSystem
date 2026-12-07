@@ -42,28 +42,28 @@ export default function VehiclePanel({ vehicle, incidents, onClose, onMessage }:
   }
 
   return (
-    <div className="w-80 rounded-lg border border-slate-700 bg-slate-900/95 p-3 text-sm shadow-xl backdrop-blur">
+    <div className="w-72 border border-rule bg-panel p-3 shadow-sm">
       <div className="flex items-center justify-between">
-        <h3 className="font-mono font-semibold text-slate-100">{vehicle.id}</h3>
-        <button onClick={onClose} aria-label="Close vehicle panel" className="text-slate-400 hover:text-white">✕</button>
+        <h3 className="font-mono font-medium">{vehicle.id}</h3>
+        <button onClick={onClose} aria-label="Close vehicle panel" className="text-muted hover:text-ink">✕</button>
       </div>
-      <dl className="mt-2 grid grid-cols-3 gap-x-2 gap-y-1 text-xs">
-        <dt className="text-slate-500">status</dt><dd className="col-span-2 text-slate-200">{vehicle.status}</dd>
-        <dt className="text-slate-500">battery</dt><dd className="col-span-2 text-slate-200">{vehicle.battery.toFixed(1)}%</dd>
-        <dt className="text-slate-500">speed</dt><dd className="col-span-2 text-slate-200">{vehicle.speed.toFixed(0)} km/h</dd>
-        <dt className="text-slate-500">drain</dt>
-        <dd className="col-span-2 text-slate-200">{health == null ? 'no data' : `${health.toFixed(2)} %/km (model 0.30)`}</dd>
+      <dl className="mt-2 grid grid-cols-[4rem_1fr] gap-y-0.5">
+        <dt className="text-muted">status</dt><dd>{vehicle.status.replace('_', ' ')}</dd>
+        <dt className="text-muted">battery</dt><dd>{vehicle.battery.toFixed(1)}%</dd>
+        <dt className="text-muted">speed</dt><dd>{vehicle.speed.toFixed(0)} km/h</dd>
+        <dt className="text-muted">drain</dt>
+        <dd>{health == null ? 'no data' : `${health.toFixed(2)} %/km (model 0.30)`}</dd>
       </dl>
-      {batt.length > 1 && <div className="mt-2"><Sparkline label="battery history" values={batt} color="#38bdf8" format={(n) => n.toFixed(0) + '%'} /></div>}
+      {batt.length > 1 && <div className="mt-2"><Sparkline label="battery history" values={batt} color="#1a1a1a" format={(n) => n.toFixed(0) + '%'} /></div>}
       {mine.length > 0 && (
-        <ul className="mt-2 space-y-1 text-xs">
-          {mine.map((i) => <li key={i.id} className="rounded bg-red-950/60 px-2 py-1 text-red-200">{kindLabel(i.kind)}: {i.summary}</li>)}
+        <ul className="mt-2 space-y-1 text-hot">
+          {mine.map((i) => <li key={i.id}>{kindLabel(i.kind)}: {i.summary}</li>)}
         </ul>
       )}
-      {trips.length > 0 && <p className="mt-2 text-xs text-slate-400">recent trips: {trips.map((t) => `${t.id.slice(5, 11)} ${t.status}`).join(', ')}</p>}
-      <div className="mt-3 flex flex-wrap gap-1.5">
+      {trips.length > 0 && <p className="mt-2 text-muted">recent trips: {trips.map((t) => `${t.id.slice(5, 11)} ${t.status}`).join(', ')}</p>}
+      <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
         {['force_charge', 'return_to_depot', 'resume'].map((a) => (
-          <button key={a} onClick={() => setProposing(a)} className="rounded border border-slate-700 px-2 py-1 text-xs text-slate-300 hover:bg-slate-800">
+          <button key={a} onClick={() => setProposing(a)} className="text-ink underline decoration-rule underline-offset-4 hover:decoration-ink">
             {a.replace(/_/g, ' ')}
           </button>
         ))}
@@ -71,12 +71,12 @@ export default function VehiclePanel({ vehicle, incidents, onClose, onMessage }:
       {proposing && (
         <div className="mt-2 space-y-1.5">
           <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2} placeholder="Reason (min 10 characters)"
-            className="w-full rounded border border-slate-700 bg-slate-950 p-1.5 text-xs" />
-          <div className="flex gap-2">
-            <button disabled={reason.trim().length < 10} onClick={submit} className="rounded bg-sky-600 px-2 py-1 text-xs text-white disabled:opacity-40">Propose {proposing.replace(/_/g, ' ')}</button>
-            <button onClick={() => setProposing(null)} className="text-xs text-slate-400">cancel</button>
+            className="w-full border border-rule bg-paper p-1.5 outline-none focus:border-ink" />
+          <div className="flex items-center gap-3">
+            <button disabled={reason.trim().length < 10} onClick={submit} className="rounded-sm bg-ink px-2.5 py-1 text-xs text-paper disabled:opacity-40">Propose {proposing.replace(/_/g, ' ')}</button>
+            <button onClick={() => setProposing(null)} className="text-xs text-muted">cancel</button>
           </div>
-          <p className="text-[11px] text-slate-500">Creates a pending proposal. Nothing is sent to the vehicle until approved in the Actions tab.</p>
+          <p className="text-xs text-faint">Creates a pending proposal. Nothing reaches the vehicle until it is approved in the Actions tab.</p>
         </div>
       )}
     </div>
