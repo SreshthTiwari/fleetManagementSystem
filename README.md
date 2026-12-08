@@ -6,7 +6,7 @@ A distributed fleet management platform built with Go and Apache Kafka to monito
 
 An [interactive demo of the dashboard](https://sreshthtiwari.github.io/fleetManagementSystem/)
 
-It is a **static, backend-free build**: nothing here talks to Kafka or a database. A 400-vehicle fleet is simulated in the browser, and the assistant is a scripted stand-in, not a language model.
+It is a static and backend free build, so nothing here talks to Kafka or a database. I did htis because it's easier to host in github pages. A 400-vehicle fleet is simulated in the browser, and the assistant is a scripted stand-in, not a language model.
 
 | Carried over from this repository | Simulated in the demo |
 |---|---|
