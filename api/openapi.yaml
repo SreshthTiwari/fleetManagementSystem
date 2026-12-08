@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: FleetMind Control-Plane API
+  title: Fleet Management Control-Plane API
   version: 1.0.0
   description: |
     REST API for fleet monitoring, ride dispatch and human-approved actions.

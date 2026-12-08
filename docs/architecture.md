@@ -1,6 +1,6 @@
 # Architecture
 
-FleetMind is a set of small Go services connected by Kafka, with Redis as the
+The distributed fleet management system is a set of small Go services connected by Kafka, with Redis as the
 hot read model and PostgreSQL (with pgvector) as the durable store. Each
 service is a single binary under `cmd/`.
 

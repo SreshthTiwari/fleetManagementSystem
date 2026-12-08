@@ -62,7 +62,7 @@ func main() {
 	}()
 
 	backend := mcp.NewRESTBackend(*apiURL, config.Str("API_TOKEN", ""), mcp.StoreSearcher{S: store})
-	srv := mcp.NewServer("fleetmind", "1.0.0")
+	srv := mcp.NewServer("fleet-mcp-server", "1.0.0")
 	srv.Audit = func(r mcp.CallRecord) {
 		actx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 		defer cancel()

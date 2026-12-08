@@ -1,6 +1,6 @@
 apiVersion: 1
 providers:
-  - name: fleetmind
-    folder: FleetMind
+  - name: fleet-management
+    folder: Fleet management
     type: file
     options: { path: /var/lib/grafana/dashboards }

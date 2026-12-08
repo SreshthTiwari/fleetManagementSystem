@@ -3,7 +3,7 @@
 #   grafana    http://localhost:3001      (anonymous viewer enabled)
 #   prometheus http://localhost:9091
 # Enable the assistant by putting ANTHROPIC_API_KEY or GEMINI_API_KEY in .env (gitignored).
-name: fleetmind
+name: fleet-management
 
 x-app-env: &app-env
   KAFKA_BROKERS: kafka:19092

@@ -3,7 +3,7 @@ import { DemoError } from './demo/engine'
 import { demoRequest } from './demo/router'
 import type { Action, Incident, SystemStats, Trip } from './types'
 
-const TOKEN_KEY = 'fleetmind.token'
+const TOKEN_KEY = 'fleet.token'
 
 export const getToken = () => sessionStorage.getItem(TOKEN_KEY) ?? ''
 export const setToken = (t: string) => sessionStorage.setItem(TOKEN_KEY, t)

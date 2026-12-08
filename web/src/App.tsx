@@ -50,7 +50,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
   return (
     <div className="flex h-full flex-col bg-paper">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-rule px-5 py-2.5">
-        <h1 className="text-[15px] font-semibold">FleetMind</h1>
+        <h1 className="text-[15px] font-semibold">Distributed fleet management system</h1>
         <SummaryTiles s={s.summary} open={s.incidents.length} />
         {s.conn !== 'open' && <span className="text-warn">{s.conn}</span>}
         <div className="ml-auto flex items-center gap-4">

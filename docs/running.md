@@ -12,7 +12,7 @@ docker compose up --build
 | http://localhost:8080 | REST and WebSocket API, `/openapi.yaml` |
 | localhost:9090 | gRPC |
 | http://localhost:8100/mcp | MCP server over HTTP |
-| http://localhost:3001 | Grafana (anonymous viewer), dashboard "FleetMind pipeline" |
+| http://localhost:3001 | Grafana (anonymous viewer), dashboard "Pipeline" |
 | http://localhost:9091 | Prometheus |
 
 Put `GEMINI_API_KEY` (free tier) or `ANTHROPIC_API_KEY` in a `.env` file (gitignored) to enable the assistant;

@@ -59,7 +59,7 @@ func (c *rpcClient) Initialize(ctx context.Context) error {
 	var out map[string]any
 	return c.call(ctx, "initialize", map[string]any{
 		"protocolVersion": ProtocolVersion, "capabilities": map[string]any{},
-		"clientInfo": map[string]any{"name": "fleetmind-assistant", "version": "1"}}, &out)
+		"clientInfo": map[string]any{"name": "fleet-assistant", "version": "1"}}, &out)
 }
 
 func (c *rpcClient) ListTools(ctx context.Context) ([]ToolDef, error) {
